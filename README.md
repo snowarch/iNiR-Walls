@@ -24,6 +24,7 @@ This repo exists so people stop asking for wallpaper links.
 | ![wallhaven-w55m8x.jpg](images/wallhaven-w55m8x.jpg) | ![wallhaven-w55zwx.png](images/wallhaven-w55zwx.png) | ![wallhaven-xe6qdv.png](images/wallhaven-xe6qdv.png) |
 | ![wallhaven-xeeomd.jpg](images/wallhaven-xeeomd.jpg) | ![wallpaper2088.png](images/wallpaper2088.png) | ![wallpaper2222.png](images/wallpaper2222.png) |
 | ![wallpaper3322.png](images/wallpaper3322.png) | ![wallpaper721.png](images/wallpaper721.png) | ![wallpaper806.png](images/wallpaper806.png) |
+| ![wallpaper810.png](images/wallpaper810.png) | ![wallpaper2106.png](images/wallpaper2106.png) | |
 
 ## Credits
 
