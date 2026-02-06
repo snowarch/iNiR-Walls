@@ -1,4 +1,4 @@
-# iNiR Gallery
+# iNiR-Walls
 
 Wallpapers and images used in [ii-niri](https://github.com/snowarch/quickshell-ii-niri) screenshots and demos.
 
@@ -25,13 +25,16 @@ This repo exists so people stop asking for wallpaper links.
 | ![cornelius-dammrich-2003-mainshot-crop-hd-04.jpg](images/cornelius-dammrich-2003-mainshot-crop-hd-04.jpg) | ![fiHyx5j.png](images/fiHyx5j.png) | ![iQNsuIC.png](images/iQNsuIC.png) |
 | ![random_wallpaper-1.jpg](images/random_wallpaper-1.jpg) | ![random_wallpaper.jpg](images/random_wallpaper.jpg) | ![reze-chainsaw-man-reze-arc-movie-8k-wallpaper-uhdpaper.com-87@5@i.jpg](images/reze-chainsaw-man-reze-arc-movie-8k-wallpaper-uhdpaper.com-87%405%40i.jpg) |
 | ![wallhaven-211xrg.jpg](images/wallhaven-211xrg.jpg) | ![wallhaven-21yp59.jpg](images/wallhaven-21yp59.jpg) | ![wallhaven-3qqlzv.png](images/wallhaven-3qqlzv.png) |
-| ![wallhaven-3qqqkv.jpg](images/wallhaven-3qqqkv.jpg) | ![wallhaven-5yzd98.png](images/wallhaven-5yzd98.png) | ![wallhaven-8gg1do.jpg](images/wallhaven-8gg1do.jpg) |
-| ![wallhaven-8gg5v2.png](images/wallhaven-8gg5v2.png) | ![wallhaven-9ode5x.jpg](images/wallhaven-9ode5x.jpg) | ![wallhaven-9oovg8.jpg](images/wallhaven-9oovg8.jpg) |
+| ![wallhaven-3qqqkv.jpg](images/wallhaven-3qqqkv.jpg) | ![wallhaven-5yzd98.png](images/wallhaven-5yzd98.png) | ![wallhaven-5yzpe5.jpg](images/wallhaven-5yzpe5.jpg) |
+| ![wallhaven-8geypo.png](images/wallhaven-8geypo.png) | ![wallhaven-8gg1do.jpg](images/wallhaven-8gg1do.jpg) | ![wallhaven-8gg5v2.png](images/wallhaven-8gg5v2.png) |
+| ![wallhaven-9ode5x.jpg](images/wallhaven-9ode5x.jpg) | ![wallhaven-9oovg8.jpg](images/wallhaven-9oovg8.jpg) | ![wallhaven-d838pm.png](images/wallhaven-d838pm.png) |
 | ![wallhaven-e883zo.jpg](images/wallhaven-e883zo.jpg) | ![wallhaven-gwpgv3.jpg](images/wallhaven-gwpgv3.jpg) | ![wallhaven-gwwdm3.png](images/wallhaven-gwwdm3.png) |
 | ![wallhaven-jee86m.jpg](images/wallhaven-jee86m.jpg) | ![wallhaven-jeedjw.jpg](images/wallhaven-jeedjw.jpg) | ![wallhaven-jeej1q.jpg](images/wallhaven-jeej1q.jpg) |
-| ![wallhaven-jeeq3q.png](images/wallhaven-jeeq3q.png) | ![wallhaven-jeew7y.jpg](images/wallhaven-jeew7y.jpg) | ![wallhaven-ml3prm.jpg](images/wallhaven-ml3prm.jpg) |
-| ![wallhaven-qrzz57.jpg](images/wallhaven-qrzz57.jpg) | ![wallhaven-vpp19p.jpg](images/wallhaven-vpp19p.jpg) | ![wallhaven-vppwv3.jpg](images/wallhaven-vppwv3.jpg) |
-| ![wallhaven-vpqk88.png](images/wallhaven-vpqk88.png) | ![wallhaven-vqqkk8.jpg](images/wallhaven-vqqkk8.jpg) | ![wallhaven-w557rr.jpg](images/wallhaven-w557rr.jpg) |
+| ![wallhaven-jeeq3q.png](images/wallhaven-jeeq3q.png) | ![wallhaven-jeew7y.jpg](images/wallhaven-jeew7y.jpg) | ![wallhaven-jewvzy.jpg](images/wallhaven-jewvzy.jpg) |
+| ![wallhaven-lyz6pl.jpg](images/wallhaven-lyz6pl.jpg) | ![wallhaven-ml3prm.jpg](images/wallhaven-ml3prm.jpg) | ![wallhaven-ogylom.png](images/wallhaven-ogylom.png) |
+| ![wallhaven-polerm.jpg](images/wallhaven-polerm.jpg) | ![wallhaven-qrjxdq.jpg](images/wallhaven-qrjxdq.jpg) | ![wallhaven-qrzz57.jpg](images/wallhaven-qrzz57.jpg) |
+| ![wallhaven-rqgp7j.jpg](images/wallhaven-rqgp7j.jpg) | ![wallhaven-vpp19p.jpg](images/wallhaven-vpp19p.jpg) | ![wallhaven-vppwv3.jpg](images/wallhaven-vppwv3.jpg) |
+| ![wallhaven-vpqk88.png](images/wallhaven-vpqk88.png) | ![wallhaven-vpz668.jpg](images/wallhaven-vpz668.jpg) | ![wallhaven-vqqkk8.jpg](images/wallhaven-vqqkk8.jpg) |
 | ![wallhaven-w55m8x.jpg](images/wallhaven-w55m8x.jpg) | ![wallhaven-w55o3q.png](images/wallhaven-w55o3q.png) | ![wallhaven-w55zwx.png](images/wallhaven-w55zwx.png) |
 | ![wallhaven-x866ko.jpg](images/wallhaven-x866ko.jpg) | ![wallhaven-xe6qdv.png](images/wallhaven-xe6qdv.png) | ![wallhaven-xeeomd.jpg](images/wallhaven-xeeomd.jpg) |
 | ![wallpaper177.png](images/wallpaper177.png) | ![wallpaper2088.png](images/wallpaper2088.png) | ![wallpaper2106.png](images/wallpaper2106.png) |
