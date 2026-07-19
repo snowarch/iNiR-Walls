@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>iNiR-Walls</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Oxanium:wght@600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=JetBrains+Mono:wght@300;400;500&display=swap');
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg: #0a0a0a;
-      --surface: #111;
-      --border: #1e1e1e;
-      --accent: #c8ff00;
-      --text: #e0e0e0;
-      --muted: #555;
+      --bg: #15130f;
+      --surface: #1b1812;
+      --border: #35302a;
+      --accent: #a8492e;
+      --text: #e6e0d2;
+      --muted: #8c8272;
     }
 
     html { scroll-behavior: smooth; }
@@ -28,7 +28,7 @@
     }
 
     header {
-      padding: 3rem 2rem 2rem;
+      padding: 3.5rem 2.5rem 2.5rem;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: flex-end;
@@ -38,20 +38,21 @@
     }
 
     header h1 {
-      font-family: 'Oxanium', sans-serif;
-      font-weight: 800;
-      font-size: clamp(2rem, 6vw, 4rem);
-      letter-spacing: -0.02em;
+      font-family: 'Shippori Mincho', serif;
+      font-weight: 500;
+      font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+      letter-spacing: 0.04em;
       line-height: 1;
     }
 
     header h1 span { color: var(--accent); }
 
     .meta {
-      font-size: 0.75rem;
+      font-size: 0.7rem;
       color: var(--muted);
-      line-height: 1.7;
+      line-height: 1.8;
       text-align: right;
+      letter-spacing: 0.02em;
     }
 
     .meta a {
@@ -64,48 +65,51 @@
     .meta a:hover { color: var(--accent); border-color: var(--accent); }
 
     .controls {
-      padding: 1rem 2rem;
+      padding: 1rem 2.5rem;
       display: flex;
       align-items: center;
-      gap: 1rem;
+      gap: 1.5rem;
       border-bottom: 1px solid var(--border);
       flex-wrap: wrap;
     }
 
     #count {
-      font-size: 0.7rem;
+      font-size: 0.65rem;
       color: var(--muted);
       margin-left: auto;
+      letter-spacing: 0.03em;
     }
 
     .filter-btn {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      padding: 0.3rem 0.8rem;
-      border: 1px solid var(--border);
+      font-size: 0.65rem;
+      padding: 0.2rem 0 0.4rem;
+      border: none;
+      border-bottom: 1px solid transparent;
       background: none;
       color: var(--muted);
       cursor: pointer;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      transition: all 0.15s;
+      transition: color 0.15s, border-color 0.15s;
     }
 
-    .filter-btn:hover, .filter-btn.active {
+    .filter-btn:hover { color: var(--text); }
+
+    .filter-btn.active {
       border-color: var(--accent);
-      color: var(--accent);
-      background: rgba(200,255,0,0.05);
+      color: var(--text);
     }
 
     .gallery {
       padding: 1.5rem;
       columns: 4 280px;
-      column-gap: 0.75rem;
+      column-gap: 0.6rem;
     }
 
     .item {
       break-inside: avoid;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.6rem;
       position: relative;
       overflow: hidden;
       cursor: pointer;
@@ -115,51 +119,37 @@
     .item img {
       width: 100%;
       display: block;
-      transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-                  filter 0.4s ease;
-      filter: brightness(0.92);
+      filter: brightness(0.94);
+      transition: filter 0.3s ease;
     }
 
-    .item:hover img {
-      transform: scale(1.03);
-      filter: brightness(1);
-    }
-
-    .item-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 50%);
-      opacity: 0;
-      transition: opacity 0.3s ease;
-      display: flex;
-      align-items: flex-end;
-      padding: 0.75rem;
-    }
-
-    .item:hover .item-overlay { opacity: 1; }
+    .item:hover img { filter: brightness(1); }
 
     .dl-btn {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 0.35rem 0.7rem;
-      background: var(--accent);
-      color: #000;
-      border: none;
-      cursor: pointer;
-      font-weight: 400;
+      position: absolute;
+      right: 0.5rem;
+      bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.6rem;
+      height: 1.6rem;
+      background: rgba(21,19,15,0.75);
+      color: var(--text);
+      font-size: 0.75rem;
       text-decoration: none;
-      display: inline-block;
-      transition: background 0.15s;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.2s ease, transform 0.2s ease, color 0.15s ease;
     }
 
-    .dl-btn:hover { background: #d9ff33; }
+    .item:hover .dl-btn { opacity: 1; transform: translateY(0); }
+    .dl-btn:hover { color: var(--accent); }
 
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.95);
+      background: rgba(21,19,15,0.97);
       z-index: 100;
       display: none;
       align-items: center;
@@ -173,43 +163,50 @@
 
     .lightbox img {
       max-width: min(90vw, 1400px);
-      max-height: 82vh;
+      max-height: 78vh;
       object-fit: contain;
+      border: 1px solid var(--border);
     }
 
     .lightbox-bar {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       gap: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
     }
 
+    .lightbox-index { color: var(--muted); }
+
     .lightbox-name {
-      font-size: 0.7rem;
-      color: var(--muted);
+      color: var(--text);
       max-width: 40ch;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
+    .lb-dl { color: var(--muted); text-decoration: none; transition: color 0.15s; }
+    .lb-dl:hover { color: var(--accent); }
+
     .lb-close {
       position: absolute;
-      top: 1.5rem;
-      right: 1.5rem;
+      top: 1.75rem;
+      right: 1.75rem;
       background: none;
-      border: 1px solid var(--border);
+      border: none;
       color: var(--muted);
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.7rem;
-      padding: 0.3rem 0.6rem;
+      letter-spacing: 0.05em;
       cursor: pointer;
-      transition: all 0.15s;
+      transition: color 0.15s;
     }
 
-    .lb-close:hover { border-color: var(--accent); color: var(--accent); }
+    .lb-close:hover { color: var(--accent); }
 
     footer {
-      padding: 2rem;
+      padding: 2rem 2.5rem;
       border-top: 1px solid var(--border);
       font-size: 0.65rem;
       color: var(--muted);
@@ -223,11 +220,11 @@
     footer a:hover { color: var(--accent); border-color: var(--accent); }
 
     @media (max-width: 600px) {
-      header { padding: 2rem 1rem 1.5rem; }
-      .gallery { padding: 1rem; column-gap: 0.5rem; }
-      .item { margin-bottom: 0.5rem; }
-      .controls { padding: 0.75rem 1rem; }
-      footer { padding: 1.5rem 1rem; }
+      header { padding: 2rem 1.25rem 1.5rem; }
+      .gallery { padding: 0.75rem; column-gap: 0.4rem; }
+      .item { margin-bottom: 0.4rem; }
+      .controls { padding: 0.75rem 1.25rem; }
+      footer { padding: 1.5rem 1.25rem; }
     }
   </style>
 </head>
@@ -252,11 +249,12 @@
 <div class="gallery" id="gallery"></div>
 
 <div class="lightbox" id="lightbox">
-  <button class="lb-close" id="lb-close">ESC / close</button>
+  <button class="lb-close" id="lb-close">[ esc ]</button>
   <img id="lb-img" src="" alt="">
   <div class="lightbox-bar">
+    <span class="lightbox-index" id="lb-index"></span>
     <span class="lightbox-name" id="lb-name"></span>
-    <a id="lb-dl" class="dl-btn" href="" download>↓ download</a>
+    <a id="lb-dl" class="lb-dl" href="" download>↓ original</a>
   </div>
 </div>
 
@@ -436,21 +434,21 @@ function renderGallery() {
   const visible = images.filter(img => currentFilter === 'all' || getCategory(img) === currentFilter);
   countEl.textContent = visible.length + ' images';
 
-  visible.forEach(name => {
+  visible.forEach((name, i) => {
     const path = encodeImagePath(name);
     const thumb = encodeThumbPath(name);
+    const index = String(i + 1).padStart(3, '0');
     const item = document.createElement('div');
     item.className = 'item';
     item.dataset.category = getCategory(name);
 
     item.innerHTML = `
       <img src="${thumb}" alt="${name}" loading="lazy" decoding="async">
-      <div class="item-overlay">
-        <a class="dl-btn" href="${path}" download="${name}">↓ download</a>
-      </div>
+      <a class="dl-btn" href="${path}" download="${name}" title="download original">↓</a>
     `;
 
-    item.querySelector('img').addEventListener('click', () => openLightbox(path, name));
+    item.querySelector('img').addEventListener('click', () => openLightbox(path, name, index));
+    item.querySelector('.dl-btn').addEventListener('click', e => e.stopPropagation());
     gallery.appendChild(item);
   });
 }
@@ -466,11 +464,13 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
 
 const lightbox = document.getElementById('lightbox');
 const lbImg = document.getElementById('lb-img');
+const lbIndex = document.getElementById('lb-index');
 const lbName = document.getElementById('lb-name');
 const lbDl = document.getElementById('lb-dl');
 
-function openLightbox(path, name) {
+function openLightbox(path, name, index) {
   lbImg.src = path;
+  lbIndex.textContent = 'No.' + index;
   lbName.textContent = name;
   lbDl.href = path;
   lbDl.download = name;
