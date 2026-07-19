@@ -411,11 +411,20 @@ function getCategory(name) {
   return 'other';
 }
 
-function encodeImagePath(name) {
-  return 'images/' + name.split('').map(c => {
+function encodePathPart(s) {
+  return s.split('').map(c => {
     if (/[A-Za-z0-9\-._~!$&'()*+,;=:@]/.test(c)) return c;
     return encodeURIComponent(c);
   }).join('');
+}
+
+function encodeImagePath(name) {
+  return 'images/' + encodePathPart(name);
+}
+
+function encodeThumbPath(name) {
+  const thumbName = name.replace(/\.[^.]+$/, '.webp');
+  return 'images/thumbs/' + encodePathPart(thumbName);
 }
 
 const gallery = document.getElementById('gallery');
@@ -429,12 +438,13 @@ function renderGallery() {
 
   visible.forEach(name => {
     const path = encodeImagePath(name);
+    const thumb = encodeThumbPath(name);
     const item = document.createElement('div');
     item.className = 'item';
     item.dataset.category = getCategory(name);
 
     item.innerHTML = `
-      <img src="${path}" alt="${name}" loading="lazy">
+      <img src="${thumb}" alt="${name}" loading="lazy" decoding="async">
       <div class="item-overlay">
         <a class="dl-btn" href="${path}" download="${name}">↓ download</a>
       </div>
