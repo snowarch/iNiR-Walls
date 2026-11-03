@@ -1,6 +1,6 @@
 # iNiR-Walls
 
-Wallpapers and images used in [iNiR](https://github.com/snowarch/iNiR) screenshots and demos.
+The wallpaper pack for [iNiR](https://github.com/snowarch/iNiR): `./setup install` offers it, and the pictures in iNiR's screenshots come from here.
 
 This repo exists so people stop asking for wallpaper links.
 
