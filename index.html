@@ -1,558 +1,1201 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>iNiR-Walls</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Walls, iNiR</title>
+  <meta name="description" content="The wallpaper pack behind iNiR's screenshots. Preview Material You palettes, filter by tone or colour, or clone the pack.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='96 96 320 320'%3E%3Cpath fill='%23f1efe9' d='M96 416V96h80v320zM336 416V214h80v202zM336 96h80v80h-80z'/%3E%3Cpath fill='%23ffb224' d='M96 96h80l240 320h-80z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=JetBrains+Mono:wght@300;400;500&display=swap');
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     :root {
-      --bg: #15130f;
-      --surface: #1b1812;
-      --border: #35302a;
-      --accent: #a8492e;
-      --text: #e6e0d2;
-      --muted: #8c8272;
+      --bg: #0a0a0a;
+      --bg-2: #0f0f0f;
+      --bg-3: #171717;
+      --fg: #ededed;
+      --fg-2: #a0a0a0;
+      --fg-3: #7c7c7c;
+      --line: #1f1f1f;
+      --line-2: #2b2b2b;
+      --accent: #ffb224;
+      --accent-ink: #0a0a0a;
+      --sans: 'Geist', system-ui, -apple-system, sans-serif;
+      --mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+      --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+      --maxw: 1280px;
     }
 
-    html { scroll-behavior: smooth; }
-
+    *, *::before, *::after { box-sizing: border-box; }
+    * { margin: 0; padding: 0; }
+    html { color-scheme: dark; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 72px; }
     body {
       background: var(--bg);
-      color: var(--text);
-      font-family: 'JetBrains Mono', monospace;
+      color: var(--fg);
+      font: 14px/1.6 var(--sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       min-height: 100vh;
     }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; height: auto; }
+    ul, ol { list-style: none; }
+    button, input { font: inherit; color: inherit; background: none; border: 0; }
+    button { cursor: pointer; }
+    code { font-family: var(--mono); font-size: 0.9em; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    ::selection { background: var(--accent); color: var(--accent-ink); }
+    svg { fill: currentColor; }
 
-    header {
-      padding: 3.5rem 2.5rem 2.5rem;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
+    .ic { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .lbl { font: 500 11px/1.2 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-3); }
+    .tag { font: 500 11.5px/1.3 var(--mono); letter-spacing: 0.01em; color: var(--fg-3); }
+
+    /* Nav */
+    .nav { position: sticky; top: 0; z-index: 30; background: rgb(10 10 10 / 0.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .nav-in { display: flex; align-items: stretch; height: 52px; max-width: var(--maxw); margin: 0 auto; border-inline: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 9px; padding: 0 20px; border-right: 1px solid var(--line); font-weight: 600; font-size: 14px; letter-spacing: -0.01em; white-space: nowrap; }
+    .brand svg { width: 17px; height: 17px; flex: none; }
+    .brand .sub-mark { color: var(--fg-3); font: 400 12px var(--mono); margin-left: 2px; }
+    .nav-links { display: flex; }
+    .nav-links a, .nav-end a, .nav-end button {
+      display: flex; align-items: center; gap: 8px; padding: 0 18px;
+      font: 500 11.5px var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--fg-2); transition: color 0.2s, background 0.2s;
+    }
+    .nav-links a:hover, .nav-end a:hover, .nav-end button:hover { color: var(--fg); background: var(--bg-2); }
+    .nav-links a[aria-current="page"] { color: var(--fg); box-shadow: inset 0 -2px var(--accent); }
+    .nav-end { display: flex; margin-left: auto; }
+    .nav-end a, .nav-end button { border-left: 1px solid var(--line); }
+    .nav-end svg { width: 15px; height: 15px; }
+    .nav-end .go { background: var(--accent); color: var(--accent-ink); font-weight: 600; border-left: 0; }
+    .nav-end .go:hover { background: #ffc24f; color: var(--accent-ink); }
+    .nav-end .go kbd { font: 500 10px var(--mono); opacity: 0.65; padding: 1px 4px; border: 1px solid rgb(10 10 10 / 0.28); }
+
+    /* Architectural frame */
+    .wrap { max-width: var(--maxw); margin: 0 auto; border-inline: 1px solid var(--line); }
+    .row { position: relative; border-bottom: 1px solid var(--line); }
+    .row::before, .row::after {
+      content: '+'; position: absolute; bottom: -9px; width: 16px;
+      font: 300 14px/16px var(--mono); color: var(--fg-3); text-align: center; z-index: 2; pointer-events: none;
+    }
+    .row::before { left: -8.5px; }
+    .row::after { right: -8.5px; }
+
+    .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+    .split > * + * { border-left: 1px solid var(--line); }
+    .pad { padding: 44px 40px; }
+    h1 { font-weight: 500; font-size: clamp(28px, 3vw, 34px); line-height: 1.12; letter-spacing: -0.03em; }
+    .sub { margin-top: 12px; font-size: 15px; color: var(--fg-2); max-width: 420px; line-height: 1.65; }
+
+    /* Hero left */
+    .hero .pad { display: flex; flex-direction: column; justify-content: center; }
+    .hero h1 { margin-top: 18px; }
+    .pill-status { display: inline-flex; align-items: center; gap: 10px; width: max-content; }
+    .pill-status i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgb(255 178 36 / 0.16); }
+    .pill-status b { font-weight: 500; color: var(--fg); }
+
+    .cmd { display: flex; align-items: center; margin-top: 26px; border: 1px solid var(--line-2); background: var(--bg-2); font: 12px var(--mono); }
+    .cmd code { flex: 1; min-width: 0; padding: 0 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--fg); }
+    .cmd .pr { color: var(--accent); margin-right: 8px; user-select: none; }
+    .copy-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 40px; padding: 0 13px; border-left: 1px solid var(--line-2);
+      font: 500 11px var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--fg-2); transition: color 0.2s, background 0.2s; flex: none;
+    }
+    .copy-btn:hover { color: var(--fg); background: var(--bg-3); }
+    .copy-btn.done { color: var(--accent); }
+
+    .links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 20px; }
+    .links a, .links button {
+      display: inline-flex; align-items: center; gap: 6px;
+      font: 500 11.5px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-2);
+      transition: color 0.2s;
+    }
+    .links a:hover, .links button:hover { color: var(--fg); }
+    .links .ic { color: var(--accent); transition: transform 0.2s var(--ease); }
+    .links a:hover .ic, .links button:hover .ic { transform: translateX(3px); }
+
+    /* Hero right: interactive desktop reel */
+    .reel { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 20px; background: var(--bg-2); }
+    .reel-stage {
+      position: relative; aspect-ratio: 16 / 9; overflow: hidden;
+      border: 1px solid var(--line-2); background: #0c0c0c; cursor: pointer;
+    }
+    .reel-stage img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      opacity: 0; transform: scale(1.02); transition: opacity 0.85s var(--ease), transform 1.2s var(--ease);
+    }
+    .reel-stage img.on { opacity: 1; transform: scale(1); }
+
+    /* Simulated iNiR Shell HUD overlay */
+    .hud-layer {
+      position: absolute; inset: 0; pointer-events: none;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 10px 12px; opacity: 1; transition: opacity 0.3s var(--ease);
+      --hud-acc: #ffb224;
+      --hud-bg: rgb(14 14 16 / 0.68);
+      --hud-fg: #f2f2f2;
+      --hud-bd: rgb(255 255 255 / 0.14);
+    }
+    .hud-layer.hud-light {
+      --hud-bg: rgb(246 246 248 / 0.72);
+      --hud-fg: #141416;
+      --hud-bd: rgb(0 0 0 / 0.12);
+    }
+    .hud-layer.off { opacity: 0; }
+    .hud-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      height: 26px; padding: 0 10px; border-radius: 999px;
+      background: var(--hud-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--hud-bd); color: var(--hud-fg);
+      font: 500 10px/1 var(--mono); letter-spacing: 0.03em;
+    }
+    .hud-ws { display: flex; align-items: center; gap: 5px; }
+    .hud-ws i { display: block; width: 5px; height: 5px; border-radius: 999px; background: currentColor; opacity: 0.35; transition: all 0.35s var(--ease); }
+    .hud-ws i.act { width: 18px; opacity: 1; background: var(--hud-acc); }
+    .hud-clock { font-weight: 600; letter-spacing: 0.05em; }
+    .hud-tray { display: flex; align-items: center; gap: 6px; opacity: 0.85; }
+    .hud-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--hud-acc); }
+    .hud-bottom {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 10px;
+    }
+    .hud-widget {
+      padding: 8px 12px; border-radius: 10px;
+      background: var(--hud-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--hud-bd); color: var(--hud-fg);
+    }
+    .hud-widget .big { font: 600 18px/1 var(--mono); letter-spacing: -0.02em; }
+    .hud-widget .cap { margin-top: 3px; font: 500 9px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--hud-acc); }
+
+    .reel-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .reel-left { display: flex; align-items: center; gap: 12px; }
+    .reel-bars { display: flex; gap: 5px; }
+    .reel-bars button { position: relative; width: 26px; height: 16px; }
+    .reel-bars button::before { content: ''; position: absolute; inset: 7px 0; background: #2e2e30; }
+    .reel-bars button.on::before { background: rgb(255 178 36 / 0.25); }
+    .reel-bars button::after { content: ''; position: absolute; inset: 7px 0; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+    .reel-bars button.on::after { transform: scaleX(1); transition: transform 5.5s linear; }
+    .reel.paused .reel-bars button.on::after { transition: none; }
+
+    .reel-right { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .reel-swatches { display: flex; gap: 3px; }
+    .sw {
+      width: 14px; height: 14px; border: 1px solid rgb(255 255 255 / 0.16);
+      transition: transform 0.15s var(--ease), border-color 0.15s;
+    }
+    .sw:hover { transform: scale(1.22); border-color: var(--fg); z-index: 2; }
+    .hud-toggle {
+      padding: 3px 8px; border: 1px solid var(--line-2);
+      font: 500 10.5px/1.2 var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--fg-2); transition: color 0.15s, border-color 0.15s, background 0.15s;
+    }
+    .hud-toggle[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: rgb(255 178 36 / 0.08); }
+    .hud-toggle:hover { color: var(--fg); }
+    .reel-name { font: 500 11.5px var(--mono); color: var(--fg-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 210px; }
+    .reel-name:hover { color: var(--accent); }
+
+    /* Stats strip */
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .stat { padding: 18px 20px; display: flex; flex-direction: column; gap: 4px; }
+    .stat + .stat { border-left: 1px solid var(--line); }
+    .stat b { font: 500 22px/1.1 var(--mono); letter-spacing: -0.03em; color: var(--fg); }
+    .stat b em { font-style: normal; color: var(--accent); }
+    .stat span { font: 500 11px/1.3 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--fg-3); }
+
+    /* Filter rails */
+    .kinds { display: flex; flex-wrap: wrap; align-items: stretch; border-bottom: 1px solid var(--line); }
+    .kinds button {
+      height: 44px; padding: 0 18px; border-right: 1px solid var(--line);
+      font: 500 11.5px var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--fg-2); transition: color 0.2s, background 0.2s; display: inline-flex; align-items: center; gap: 7px;
+    }
+    .kinds button:hover { color: var(--fg); background: var(--bg-2); }
+    .kinds button[aria-pressed="true"] { color: var(--fg); box-shadow: inset 0 -2px var(--accent); background: rgb(255 178 36 / 0.03); }
+    .kinds .badge-n { color: var(--accent); font-size: 10.5px; }
+    .search-box {
+      margin-left: auto; display: flex; align-items: center; gap: 8px;
+      padding: 0 16px; border-left: 1px solid var(--line); min-width: 220px; height: 44px;
+    }
+    .search-box .ic { color: var(--fg-3); }
+    .search-box input { width: 100%; font: 12px var(--mono); color: var(--fg); outline: none; }
+    .search-box input::placeholder { color: var(--fg-3); }
+    .search-box kbd {
+      font: 500 10px var(--mono); color: var(--fg-3); border: 1px solid var(--line-2);
+      padding: 1px 5px; flex: none;
+    }
+    .count-cell {
+      display: flex; align-items: center; padding: 0 18px; border-left: 1px solid var(--line);
+      font: 500 11.5px var(--mono); color: var(--fg-3); white-space: nowrap;
     }
 
-    header h1 {
-      font-family: 'Shippori Mincho', serif;
-      font-weight: 500;
-      font-size: clamp(1.7rem, 3.5vw, 2.5rem);
-      letter-spacing: 0.04em;
-      line-height: 1;
+    /* Second toolbar: palette filter + sort + layout */
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 10px 20px; border-bottom: 1px solid var(--line); background: var(--bg-2);
+    }
+    .hue-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .hue-btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px;
+      border: 1px solid var(--line-2); font: 500 10.5px/1 var(--mono);
+      letter-spacing: 0.05em; text-transform: uppercase; color: var(--fg-2);
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+    }
+    .hue-btn:hover { color: var(--fg); border-color: var(--fg-3); }
+    .hue-btn[aria-pressed="true"] { color: var(--fg); border-color: var(--accent); background: rgb(255 178 36 / 0.08); }
+    .hue-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; border: 1px solid rgb(255 255 255 / 0.2); }
+
+    .view-group { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+    .seg { display: inline-flex; border: 1px solid var(--line-2); }
+    .seg button {
+      height: 28px; padding: 0 10px; font: 500 10.5px var(--mono); letter-spacing: 0.05em;
+      text-transform: uppercase; color: var(--fg-2); transition: color 0.15s, background 0.15s;
+    }
+    .seg button + button { border-left: 1px solid var(--line-2); }
+    .seg button:hover { color: var(--fg); background: var(--bg-3); }
+    .seg button[aria-pressed="true"] { color: var(--accent-ink); background: var(--accent); font-weight: 600; }
+
+    /* Gallery grid (inir-site items-clip pattern) */
+    .items-clip { overflow: hidden; }
+    .items {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin: 0 -1px -1px 0;
+    }
+    .items.dense { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .items.masonry {
+      display: block; columns: 3 320px; column-gap: 0; margin: 0;
     }
 
-    header h1 span { color: var(--accent); }
-
-    .meta {
-      font-size: 0.7rem;
-      color: var(--muted);
-      line-height: 1.8;
-      text-align: right;
-      letter-spacing: 0.02em;
+    .card {
+      display: flex; flex-direction: column; gap: 10px;
+      padding: 14px 14px 16px;
+      border-bottom: 1px solid var(--line); border-right: 1px solid var(--line);
+      transition: background 0.2s;
     }
+    .card:hover { background: var(--bg-2); }
+    .items.dense .card { padding: 10px 10px 12px; gap: 8px; }
+    .items.masonry .card { break-inside: avoid; border-right: 1px solid var(--line); }
 
-    .meta a {
-      color: var(--muted);
-      text-decoration: none;
-      border-bottom: 1px solid var(--border);
-      transition: color 0.2s, border-color 0.2s;
+    .pic {
+      position: relative; aspect-ratio: 16 / 10; overflow: hidden;
+      border: 1px solid var(--line); background: var(--bg-2); cursor: pointer;
     }
-
-    .meta a:hover { color: var(--accent); border-color: var(--accent); }
-
-    .controls {
-      padding: 1rem 2.5rem;
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-      border-bottom: 1px solid var(--border);
-      flex-wrap: wrap;
+    .items.masonry .pic { aspect-ratio: auto; }
+    .pic img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.45s var(--ease), opacity 0.35s var(--ease);
     }
+    .items.masonry .pic img { height: auto; }
+    .card:hover .pic img { transform: scale(1.03); }
+    .card:hover .pic { border-color: var(--line-2); }
 
-    #count {
-      font-size: 0.65rem;
-      color: var(--muted);
-      margin-left: auto;
-      letter-spacing: 0.03em;
+    .pic-badges {
+      position: absolute; top: 8px; left: 8px; right: 8px;
+      display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none;
     }
-
-    .filter-btn {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.65rem;
-      padding: 0.2rem 0 0.4rem;
-      border: none;
-      border-bottom: 1px solid transparent;
-      background: none;
-      color: var(--muted);
-      cursor: pointer;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      transition: color 0.15s, border-color 0.15s;
+    .b-pill {
+      padding: 2px 6px; font: 500 9.5px/1.3 var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
+      background: rgb(10 10 10 / 0.78); backdrop-filter: blur(8px);
+      border: 1px solid rgb(255 255 255 / 0.12); color: var(--fg);
     }
+    .b-pill.new { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+    .b-res { margin-left: auto; opacity: 0; transition: opacity 0.2s; }
+    .card:hover .b-res { opacity: 1; }
 
-    .filter-btn:hover { color: var(--text); }
-
-    .filter-btn.active {
-      border-color: var(--accent);
-      color: var(--text);
+    .quick-dl {
+      position: absolute; right: 8px; bottom: 8px;
+      width: 28px; height: 28px; display: grid; place-items: center;
+      background: rgb(10 10 10 / 0.84); backdrop-filter: blur(8px);
+      border: 1px solid rgb(255 255 255 / 0.16); color: var(--fg);
+      opacity: 0; transform: translateY(4px); transition: opacity 0.2s, transform 0.2s var(--ease), background 0.15s, color 0.15s;
     }
+    .card:hover .quick-dl, .quick-dl:focus-visible { opacity: 1; transform: translateY(0); }
+    .quick-dl:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 
-    .gallery {
-      padding: 1.5rem;
-      columns: 4 280px;
-      column-gap: 0.6rem;
+    .card-meta { display: flex; flex-direction: column; gap: 6px; }
+    .card-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+    .card-name {
+      font: 500 12px/1.3 var(--mono); color: var(--fg);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
     }
+    .card-idx { font: 400 10.5px var(--mono); color: var(--fg-3); flex: none; display: inline-flex; align-items: center; gap: 6px; }
+    .card-new { font: 500 9.5px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+    .card-bot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .card-dim { font: 400 11px var(--mono); color: var(--fg-3); }
+    .card-swatches { display: flex; gap: 3px; }
+    .card-swatches .sw { width: 12px; height: 12px; }
 
-    .item {
-      break-inside: avoid;
-      margin-bottom: 0.6rem;
-      position: relative;
-      overflow: hidden;
-      cursor: pointer;
-      background: var(--surface);
+    .empty-state {
+      padding: 64px 40px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px;
     }
-
-    .item img {
-      width: 100%;
-      display: block;
-      filter: brightness(0.94);
-      transition: filter 0.3s ease;
+    .empty-state p { color: var(--fg-2); font-size: 14px; }
+    .empty-state button {
+      margin-top: 6px; padding: 8px 16px; border: 1px solid var(--accent); color: var(--accent);
+      font: 500 11.5px var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
     }
+    .empty-state button:hover { background: var(--accent); color: var(--accent-ink); }
 
-    .item:hover img { filter: brightness(1); }
-
-    .dl-btn {
-      position: absolute;
-      right: 0.5rem;
-      bottom: 0.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 1.6rem;
-      height: 1.6rem;
-      background: rgba(21,19,15,0.75);
-      color: var(--text);
-      font-size: 0.75rem;
-      text-decoration: none;
-      opacity: 0;
-      transform: translateY(4px);
-      transition: opacity 0.2s ease, transform 0.2s ease, color 0.15s ease;
+    /* Lightbox */
+    .lb {
+      position: fixed; inset: 0; z-index: 60;
+      display: none; flex-direction: column;
+      background: rgb(7 7 8 / 0.94); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
     }
-
-    .item:hover .dl-btn { opacity: 1; transform: translateY(0); }
-    .dl-btn:hover { color: var(--accent); }
-
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(21,19,15,0.97);
-      z-index: 100;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 1rem;
-      padding: 2rem;
+    .lb.open { display: flex; }
+    .lb-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      height: 52px; padding: 0 20px; border-bottom: 1px solid var(--line); background: var(--bg); flex: none;
     }
-
-    .lightbox.open { display: flex; }
-
-    .lightbox img {
-      max-width: min(90vw, 1400px);
-      max-height: 78vh;
-      object-fit: contain;
-      border: 1px solid var(--border);
+    .lb-top-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .lb-idx { font: 500 11.5px var(--mono); color: var(--accent); flex: none; }
+    .lb-title { font: 500 12.5px var(--mono); color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lb-status { font: 400 11px var(--mono); color: var(--fg-3); flex: none; }
+    .lb-top-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+    .lb-btn {
+      height: 30px; padding: 0 11px; border: 1px solid var(--line-2);
+      display: inline-flex; align-items: center; gap: 6px;
+      font: 500 11px var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--fg-2); transition: color 0.15s, border-color 0.15s, background 0.15s;
     }
+    .lb-btn:hover { color: var(--fg); border-color: var(--fg-3); background: var(--bg-2); }
+    .lb-btn[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); background: rgb(255 178 36 / 0.09); }
+    .lb-btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+    .lb-btn.primary:hover { background: #ffc24f; color: var(--accent-ink); }
 
-    .lightbox-bar {
-      display: flex;
-      align-items: baseline;
-      gap: 1rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
+    .lb-stage {
+      position: relative; flex: 1; min-height: 0;
+      display: grid; place-items: center; padding: 20px 64px; overflow: hidden;
     }
-
-    .lightbox-index { color: var(--muted); }
-
-    .lightbox-name {
-      color: var(--text);
-      max-width: 40ch;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+    .lb-stage.zoomed { overflow: auto; display: block; padding: 24px; cursor: zoom-out; }
+    .lb-frame {
+      position: relative; max-width: 100%; max-height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid var(--line-2); background: var(--bg-2); overflow: hidden;
     }
-
-    .lb-dl { color: var(--muted); text-decoration: none; transition: color 0.15s; }
-    .lb-dl:hover { color: var(--accent); }
-
-    .lb-close {
-      position: absolute;
-      top: 1.75rem;
-      right: 1.75rem;
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      letter-spacing: 0.05em;
-      cursor: pointer;
-      transition: color 0.15s;
+    .lb-stage.zoomed .lb-frame { max-width: none; max-height: none; display: inline-flex; }
+    .lb-frame img {
+      max-width: calc(100vw - 136px); max-height: calc(100vh - 156px);
+      width: auto; height: auto; object-fit: contain; cursor: zoom-in;
+      transition: opacity 0.25s var(--ease);
     }
+    .lb-stage.zoomed .lb-frame img { max-width: none; max-height: none; cursor: zoom-out; }
+    .lb-frame .hud-layer { padding: 14px 16px; }
+    .lb-frame .hud-bar { height: 30px; padding: 0 12px; font-size: 11px; }
+    .lb-frame .hud-widget { padding: 12px 16px; }
+    .lb-frame .hud-widget .big { font-size: 26px; }
 
-    .lb-close:hover { color: var(--accent); }
-
-    footer {
-      padding: 2rem 2.5rem;
-      border-top: 1px solid var(--border);
-      font-size: 0.65rem;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.5rem;
+    .lb-nav {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 40px; height: 48px; display: grid; place-items: center;
+      border: 1px solid var(--line-2); background: rgb(10 10 10 / 0.8);
+      color: var(--fg-2); transition: color 0.15s, border-color 0.15s, background 0.15s;
     }
+    .lb-nav:hover { color: var(--fg); border-color: var(--accent); background: var(--bg-2); }
+    .lb-prev { left: 14px; }
+    .lb-next { right: 14px; }
 
-    footer a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--border); }
-    footer a:hover { color: var(--accent); border-color: var(--accent); }
+    .lb-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      padding: 12px 20px; border-top: 1px solid var(--line); background: var(--bg); flex: none;
+    }
+    .lb-specs { display: flex; align-items: center; gap: 14px; font: 400 11.5px var(--mono); color: var(--fg-2); flex-wrap: wrap; }
+    .lb-specs .sep { color: var(--fg-3); opacity: 0.55; }
+    .lb-pal { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pal-chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px;
+      border: 1px solid var(--line-2); background: var(--bg-2);
+      font: 500 11px var(--mono); color: var(--fg-2); transition: border-color 0.15s, color 0.15s;
+    }
+    .pal-chip:hover { border-color: var(--fg-3); color: var(--fg); }
+    .pal-chip i { width: 10px; height: 10px; border: 1px solid rgb(255 255 255 / 0.2); flex: none; }
 
-    @media (max-width: 600px) {
-      header { padding: 2rem 1.25rem 1.5rem; }
-      .gallery { padding: 0.75rem; column-gap: 0.4rem; }
-      .item { margin-bottom: 0.4rem; }
-      .controls { padding: 0.75rem 1.25rem; }
-      footer { padding: 1.5rem 1.25rem; }
+    /* Footer */
+    .foot { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); font-size: 13px; }
+    .foot > div { padding: 26px 20px 40px; }
+    .foot > div + div { border-left: 1px solid var(--line); }
+    .foot ul { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; color: var(--fg-2); }
+    .foot a:hover { color: var(--fg); }
+    .foot .brand { padding: 0; border: 0; }
+    .foot .lic { margin-top: 14px; color: var(--fg-3); font-size: 12.5px; line-height: 1.6; }
+
+    /* Toast */
+    .toast {
+      position: fixed; right: 20px; bottom: 20px; z-index: 80;
+      display: flex; align-items: center; gap: 9px;
+      padding: 9px 14px; border: 1px solid var(--line-2);
+      background: rgb(15 15 16 / 0.94); backdrop-filter: blur(12px);
+      font: 500 11.5px var(--mono); color: var(--fg);
+      opacity: 0; transform: translateY(8px); pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s var(--ease);
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+
+    @media (max-width: 960px) {
+      .row::before, .row::after { display: none; }
+      .nav-links, .nav-end .gh { display: none; }
+      .split { grid-template-columns: minmax(0, 1fr); }
+      .split > * + * { border-left: 0; border-top: 1px solid var(--line); }
+      .pad { padding: 32px 20px; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stat:nth-child(3) { border-left: 0; }
+      .stat:nth-child(n + 3) { border-top: 1px solid var(--line); }
+      .items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .items.dense { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kinds { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+      .kinds::-webkit-scrollbar { display: none; }
+      .kinds button { flex: none; padding: 0 14px; }
+      .search-box { margin-left: 0; border-left: 1px solid var(--line); min-width: 170px; flex: 1 0 170px; }
+      .count-cell { display: none; }
+      .lb-stage { padding: 12px; }
+      .lb-frame img { max-width: calc(100vw - 28px); max-height: calc(100vh - 180px); }
+      .lb-nav { display: none; }
+      .foot { grid-template-columns: 1fr 1fr; }
+      .foot > div:nth-child(3) { border-left: 0; }
+      .foot > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+    }
+    @media (max-width: 560px) {
+      .items, .items.dense { grid-template-columns: minmax(0, 1fr); }
+      .items.masonry { columns: 1; }
+      .nav-end .go kbd { display: none; }
+      .lb-status { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
     }
   </style>
 </head>
 <body>
 
-<header>
-  <h1>iNiR<span>·</span>Walls</h1>
-  <div class="meta">
-    wallpapers for <a href="https://github.com/snowarch/iNiR" target="_blank">iNiR</a><br>
-    <a href="https://github.com/snowarch/iNiR-Walls" target="_blank">github.com/snowarch/iNiR-Walls</a>
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top">
+      <svg viewBox="96 96 320 320" aria-hidden="true">
+        <path fill="#f1efe9" d="M96 416V96h80v320zM336 416V214h80v202zM336 96h80v80h-80z"/>
+        <path fill="#ffb224" d="M96 96h80l240 320h-80z"/>
+      </svg>
+      iNiR <span class="sub-mark">/ walls</span>
+    </a>
+    <nav class="nav-links" aria-label="iNiR ecosystem">
+      <a href="https://inir.space/">Site</a>
+      <a href="https://inir.space/docs/">Docs</a>
+      <a href="https://inir.space/hub/">Hub</a>
+      <a href="#gallery" aria-current="page">Walls</a>
+    </nav>
+    <div class="nav-end">
+      <a class="gh" href="https://github.com/snowarch/iNiR-Walls" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+      </a>
+      <a class="gh" href="https://discord.gg/pAPTfAhZUJ" target="_blank" rel="noopener" aria-label="Discord">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.7-3.6-13.7ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>
+      </a>
+      <button type="button" class="go" id="btn-random">Random <kbd>R</kbd></button>
+    </div>
   </div>
 </header>
 
-<div class="controls">
-  <button class="filter-btn active" data-filter="all">All</button>
-  <button class="filter-btn" data-filter="wallhaven">Wallhaven</button>
-  <button class="filter-btn" data-filter="anime">Anime / Pixiv</button>
-  <button class="filter-btn" data-filter="other">Other</button>
-  <span id="count"></span>
-</div>
+<main class="wrap" id="top">
+  <!-- Hero -->
+  <section class="row hero">
+    <div class="split">
+      <div class="pad">
+        <span class="pill-status lbl"><i></i><b>199 wallpapers</b> · +48 added</span>
+        <h1>Walls for iNiR.</h1>
+        <p class="sub">The wallpaper pack behind iNiR's screenshots. Inspect extracted Material You colours, preview the shell HUD on top, or clone the full pack.</p>
 
-<div class="gallery" id="gallery"></div>
+        <div class="cmd">
+          <code><span class="pr">$</span>git clone --depth 1 https://github.com/snowarch/iNiR-Walls.git</code>
+          <button type="button" class="copy-btn" data-copy="git clone --depth 1 https://github.com/snowarch/iNiR-Walls.git" aria-label="Copy clone command">
+            <svg class="ic" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1"/><path d="M3.5 10.5h-1a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v1"/></svg>
+            <span>Copy</span>
+          </button>
+        </div>
 
-<div class="lightbox" id="lightbox">
-  <button class="lb-close" id="lb-close">[ esc ]</button>
-  <img id="lb-img" src="" alt="">
-  <div class="lightbox-bar">
-    <span class="lightbox-index" id="lb-index"></span>
-    <span class="lightbox-name" id="lb-name"></span>
-    <a id="lb-dl" class="lb-dl" href="" download>↓ original</a>
+        <div class="links">
+          <a href="#gallery">Browse pack <svg class="ic" viewBox="0 0 16 16"><path d="M4 8h8M8.5 4.5 12 8l-3.5 3.5"/></svg></a>
+          <a href="https://github.com/snowarch/iNiR" target="_blank" rel="noopener">iNiR Shell <svg class="ic" viewBox="0 0 16 16"><path d="M4 8h8M8.5 4.5 12 8l-3.5 3.5"/></svg></a>
+          <button type="button" id="hero-surprise">Surprise me <svg class="ic" viewBox="0 0 16 16"><path d="M4 8h8M8.5 4.5 12 8l-3.5 3.5"/></svg></button>
+        </div>
+      </div>
+
+      <div class="reel" id="hero-reel">
+        <div class="reel-stage" id="reel-stage" title="Click to inspect full resolution">
+          <div class="hud-layer" id="reel-hud">
+            <div class="hud-bar">
+              <div class="hud-ws"><i class="act"></i><i></i><i></i><i></i></div>
+              <span class="hud-clock" id="reel-clock">22:14</span>
+              <div class="hud-tray"><span class="hud-dot"></span><span>iNiR · Niri</span></div>
+            </div>
+            <div class="hud-bottom">
+              <div class="hud-widget">
+                <div class="big" id="reel-clock-big">22:14</div>
+                <div class="cap" id="reel-hud-cap">Material You · #ffb224</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reel-foot">
+          <div class="reel-left">
+            <div class="reel-bars" id="reel-bars" aria-label="Featured wallpapers"></div>
+            <button type="button" class="hud-toggle" id="reel-hud-btn" aria-pressed="true">Shell HUD</button>
+          </div>
+          <div class="reel-right">
+            <div class="reel-swatches" id="reel-swatches"></div>
+            <button type="button" class="reel-name" id="reel-name"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats strip -->
+  <section class="row">
+    <div class="stats">
+      <div class="stat"><b>199</b><span>Curated wallpapers</span></div>
+      <div class="stat"><b>120<em>+</em></b><span>4K &amp; Ultra HD</span></div>
+      <div class="stat"><b>183 <em>/</em> 16</b><span>Dark &amp; Light tones</span></div>
+      <div class="stat"><b>21</b><span>Ultrawide frames</span></div>
+    </div>
+  </section>
+
+  <!-- Filter & Gallery -->
+  <section class="row" id="gallery">
+    <div class="kinds" role="group" aria-label="Filter wallpapers">
+      <button type="button" aria-pressed="true" data-filter="all">All</button>
+      <button type="button" aria-pressed="false" data-filter="new">New <span class="badge-n">+48</span></button>
+      <button type="button" aria-pressed="false" data-filter="dark">Dark</button>
+      <button type="button" aria-pressed="false" data-filter="light">Light</button>
+      <button type="button" aria-pressed="false" data-filter="4k">4K+</button>
+      <button type="button" aria-pressed="false" data-filter="uw">Ultrawide</button>
+      <label class="search-box">
+        <svg class="ic" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+        <input type="search" id="search" placeholder="Search name or 4K..." autocomplete="off">
+        <kbd>/</kbd>
+      </label>
+      <span class="count-cell" id="count">199 / 199</span>
+    </div>
+
+    <div class="toolbar">
+      <div class="hue-group" role="group" aria-label="Filter by dominant colour">
+        <span class="lbl">Colour</span>
+        <button type="button" class="hue-btn" aria-pressed="true" data-hue="">All</button>
+        <button type="button" class="hue-btn" aria-pressed="false" data-hue="red"><i class="hue-dot" style="background:#e05252"></i>Red</button>
+        <button type="button" class="hue-btn" aria-pressed="false" data-hue="amber"><i class="hue-dot" style="background:#ffb224"></i>Amber</button>
+        <button type="button" class="hue-btn" aria-pressed="false" data-hue="green"><i class="hue-dot" style="background:#46b874"></i>Green</button>
+        <button type="button" class="hue-btn" aria-pressed="false" data-hue="cyan"><i class="hue-dot" style="background:#3bb5c9"></i>Cyan</button>
+        <button type="button" class="hue-btn" aria-pressed="false" data-hue="blue"><i class="hue-dot" style="background:#4f7df3"></i>Blue</button>
+        <button type="button" class="hue-btn" aria-pressed="false" data-hue="violet"><i class="hue-dot" style="background:#a06bf0"></i>Violet</button>
+        <button type="button" class="hue-btn" aria-pressed="false" data-hue="mono"><i class="hue-dot" style="background:linear-gradient(135deg,#222 50%,#dcdcdc 50%)"></i>Mono</button>
+      </div>
+
+      <div class="view-group">
+        <div class="seg" role="group" aria-label="Sort order">
+          <button type="button" aria-pressed="true" data-sort="newest">Newest</button>
+          <button type="button" aria-pressed="false" data-sort="res">Resolution</button>
+          <button type="button" aria-pressed="false" data-sort="shuffle">Shuffle</button>
+        </div>
+        <div class="seg" role="group" aria-label="Grid layout">
+          <button type="button" aria-pressed="true" data-view="grid">Grid</button>
+          <button type="button" aria-pressed="false" data-view="dense">Dense</button>
+          <button type="button" aria-pressed="false" data-view="masonry">Masonry</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="items-clip">
+      <div class="items" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="foot">
+    <div>
+      <a class="brand" href="https://inir.space/">
+        <svg viewBox="96 96 320 320" aria-hidden="true">
+          <path fill="#f1efe9" d="M96 416V96h80v320zM336 416V214h80v202zM336 96h80v80h-80z"/>
+          <path fill="#ffb224" d="M96 96h80l240 320h-80z"/>
+        </svg>
+        iNiR
+      </a>
+      <p class="lic">Images sourced from Wallhaven, Pixiv, Twitter/X and community picks. No ownership claimed.</p>
+    </div>
+    <div>
+      <span class="lbl">iNiR</span>
+      <ul>
+        <li><a href="https://inir.space/">Home</a></li>
+        <li><a href="https://inir.space/docs/">Docs</a></li>
+        <li><a href="https://inir.space/hub/">Hub</a></li>
+        <li><a href="https://inir.space/changelog/">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <span class="lbl">Shortcuts</span>
+      <ul>
+        <li><code>/</code> Focus search</li>
+        <li><code>R</code> Open random wall</li>
+        <li><code>← →</code> Navigate lightbox</li>
+        <li><code>P</code> Toggle Shell HUD</li>
+      </ul>
+    </div>
+    <div>
+      <span class="lbl">Community</span>
+      <ul>
+        <li><a href="https://github.com/snowarch/iNiR-Walls" target="_blank" rel="noopener">iNiR-Walls Repo</a></li>
+        <li><a href="https://github.com/snowarch/iNiR" target="_blank" rel="noopener">iNiR Shell</a></li>
+        <li><a href="https://discord.gg/pAPTfAhZUJ" target="_blank" rel="noopener">Discord</a></li>
+      </ul>
+    </div>
+  </footer>
+</main>
+
+<!-- Lightbox -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Wallpaper preview">
+  <div class="lb-top">
+    <div class="lb-top-left">
+      <span class="lb-idx" id="lb-idx">001 / 199</span>
+      <span class="lb-title" id="lb-title"></span>
+      <span class="lb-status" id="lb-status"></span>
+    </div>
+    <div class="lb-top-actions">
+      <button type="button" class="lb-btn" id="lb-hud-btn" aria-pressed="false">Shell HUD <span style="opacity:.55">[P]</span></button>
+      <button type="button" class="lb-btn" id="lb-zoom-btn" aria-pressed="false">1:1</button>
+      <button type="button" class="lb-btn" id="lb-link-btn">Copy link</button>
+      <a class="lb-btn primary" id="lb-dl" href="" download>↓ Original</a>
+      <button type="button" class="lb-btn" id="lb-close" aria-label="Close">Esc</button>
+    </div>
+  </div>
+
+  <div class="lb-stage" id="lb-stage">
+    <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Previous wallpaper">
+      <svg class="ic" viewBox="0 0 16 16"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>
+    </button>
+    <div class="lb-frame" id="lb-frame">
+      <img id="lb-img" src="" alt="">
+      <div class="hud-layer off" id="lb-hud">
+        <div class="hud-bar">
+          <div class="hud-ws"><i class="act"></i><i></i><i></i><i></i><i></i></div>
+          <span class="hud-clock" id="lb-clock">22:14</span>
+          <div class="hud-tray"><span class="hud-dot"></span><span>iNiR · Material You</span></div>
+        </div>
+        <div class="hud-bottom">
+          <div class="hud-widget">
+            <div class="big" id="lb-clock-big">22:14</div>
+            <div class="cap" id="lb-hud-cap">Accent · #ffb224</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Next wallpaper">
+      <svg class="ic" viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
+    </button>
+  </div>
+
+  <div class="lb-foot">
+    <div class="lb-specs" id="lb-specs"></div>
+    <div class="lb-pal" id="lb-pal"></div>
   </div>
 </div>
 
-<footer>
-  <span>images from <a href="https://wallhaven.cc" target="_blank">wallhaven</a>, pixiv, twitter/x, and various sources. no ownership claimed.</span>
-  <span><a href="https://github.com/snowarch/iNiR" target="_blank">iNiR project ↗</a></span>
-</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"><i></i><span id="toast-msg"></span></div>
 
 <script>
-// newest uploads first — when adding wallpapers, prepend new filenames here
-const images = [
-  "wallhaven-qrpdz7.jpg",
-  "wallhaven-d8v5jm.jpg",
-  "wallhaven-3qgq53.png",
-  "wallhaven-jed6jm.jpg",
-  "wallhaven-xezl3v.jpg",
-  "wallhaven-e8r79k.jpg",
-  "wallhaven-3q7x93.jpg",
-  "wallhaven-7jxlwe.jpg",
-  "wallhaven-yq9wmd.jpg",
-  "wallhaven-vp26g5.png",
-  "Konachan.com - 407548 tagme.jpg",
-  "wallhaven-289x2m.jpg",
-  "wallhaven-jer8vp.jpg",
-  "wallhaven-k8dj91.jpg",
-  "Eva.png",
-  "wallhaven-pom2le.png",
-  "wallhaven-pomr6m.jpg",
-  "wallhaven-qd8v8d.png",
-  "wallhaven-7jxg59.jpg",
-  "wallhaven-6ly77w.jpg",
-  "wallhaven-jerw1y.jpg",
-  "wallhaven-gwvw8q.jpg",
-  "wallhaven-8g88q2.jpg",
-  "wallhaven-lydrdy.jpg",
-  "wallhaven-xew98d.jpg",
-  "wallhaven-ogjjpm.jpg",
-  "wallhaven-21j38m.jpg",
-  "wallhaven-8gpx71.jpg",
-  "wallhaven-k8rkzq.jpg",
-  "wallhaven-1qlx1v.jpg",
-  "wallhaven-rq6qzq.png",
-  "wallhaven-mlr9v8.jpg",
-  "wallhaven-yqwmod.jpg",
-  "wallhaven-xeko23.png",
-  "wallhaven-gwde5e.png",
-  "wallhaven-eojxkk.jpg",
-  "wallhaven-gwv563.png",
-  "wallhaven-qrow67.png",
-  "wallhaven-5yp7j8.jpg",
-  "wallhaven-6ly7yw.png",
-  "wallhaven-qrpwk5.jpg",
-  "wallhaven-jedz2y.png",
-  "wallhaven-rqekpj.jpg",
-  "wallhaven-ogjk97.jpg",
-  "wallhaven-qrpxzd.jpg",
-  "127882949_p0.png",
-  "Screenshot_ksk_gtr_nismo_r35_wide_gt7_shutoko_revival_project_094_ptb1_4-9-126-3-21-46_NR.jpg",
-  "wallhaven-3kxxj6.png",
-  "139396752_p0.jpg",
-  "138032536_p0.jpg",
-  "wallhaven-ex.png",
-  "Konachan.com - 406226 3d azur_lane blue_eyes blush book bow coca_cola computer doll drink glasses gray_hair hood long_hair original phone qys3 saber shorts touhou watermark.jpg",
-  "wallhaven-7jeozo.jpg",
-  "wallhaven-w5d3wp.jpg",
-  "wallhaven-lyjvl2.jpg",
-  "wallhaven-og6jkp.png",
-  "wallhaven-6lpw2w.png",
-  "wallhaven-d8oegm.jpg",
-  "wallhaven-lyj2ky.jpg",
-  "wallhaven-jey1qy.jpg",
-  "wallhaven-k8lxzq.png",
-  "wallhaven-21oyv6.jpg",
-  "zzzzz.png",
-  "wallhaven-gw2yqe.jpg",
-  "wallhaven-poy1zj.png",
-  "wallhaven-k82231.png",
-  "wallhaven-og2yem.jpg",
-  "wallhaven-gw2gyq.png",
-  "wallhaven-7jr7gv.jpg",
-  "wallhaven-ml2ey9.png",
-  "wallhaven-8gr6go.png",
-  "wallhaven-zp523j.jpg",
-  "2eddd5a9254c48539ea7597a1f0dbd34.webp",
-  "wallhaven-d8wvxo.jpg",
-  "wallhaven-rqjj3j.png",
-  "wallhaven-jev1dy.png",
-  "82479c589f94f7dbe2ad57474cd3a6b2.webp",
-  "87123bcb8a43121a72293abc069aeb10.webp",
-  "0603d398cfb2bb0d2f3ad6c5d8eed54b.webp",
-  "Screenshot_sw_nissan_silvia_s14_behrman_shutoko_revival_project_094_ptb1_8-4-126-0-25-56.png",
-  "wallhaven-e8ejjw.jpg",
-  "wallhaven-lyk5eq.jpg",
-  "wallhaven-oglrv9.jpg",
-  "wallhaven-8gd69k.jpg",
-  "wallhaven-rqod21.png",
-  "wallhaven-3q5lmy.jpg",
-  "wallhaven-vpyqm8.jpg",
-  "wallhaven-qrg9g7.jpg",
-  "wallhaven-5ykdq8.png",
-  "wallhaven-7j1d73.jpg",
-  "wallhaven-k81yq6.jpg",
-  "wallhaven-powqje.jpg",
-  "wallhaven-lywevp.jpg",
-  "wallhaven-yqey3l.jpg",
-  "wallhaven-xe7vkl.jpg",
-  "wallhaven-1qdz21.png",
-  "120523661_p0.jpg",
-  "137155645_p0.jpg",
-  "142335017_p0.jpg",
-  "anime-anime-girls-fate-series-saber-wallpaper-d93506822bb3d48fecc62a32ffe5e43f.jpg",
-  "zGfbjaw.png",
-  "wallpaper814.png",
-  "wallpaper810.png",
-  "wallpaper806.png",
-  "wallpaper721.png",
-  "wallpaper697.png",
-  "wallpaper666.png",
-  "wallpaper3370.png",
-  "wallpaper3322.png",
-  "wallpaper3315.png",
-  "wallpaper3198.png",
-  "wallpaper2222.png",
-  "wallpaper2106.png",
-  "wallpaper2088.png",
-  "wallpaper177.png",
-  "wallhaven-xeeomd.jpg",
-  "wallhaven-xe6qdv.png",
-  "wallhaven-x866ko.jpg",
-  "wallhaven-w55zwx.png",
-  "wallhaven-w55o3q.png",
-  "wallhaven-w55m8x.jpg",
-  "wallhaven-w557rr.jpg",
-  "wallhaven-vqqkk8.jpg",
-  "wallhaven-vpz668.jpg",
-  "wallhaven-vpqk88.png",
-  "wallhaven-vppwv3.jpg",
-  "wallhaven-vpp19p.jpg",
-  "wallhaven-rqgp7j.jpg",
-  "wallhaven-qrzz57.jpg",
-  "wallhaven-qrjxdq.jpg",
-  "wallhaven-polerm.jpg",
-  "wallhaven-ogylom.png",
-  "wallhaven-ml3prm.jpg",
-  "wallhaven-lyz6pl.jpg",
-  "wallhaven-jewvzy.jpg",
-  "wallhaven-jeew7y.jpg",
-  "wallhaven-jeeq3q.png",
-  "wallhaven-jeej1q.jpg",
-  "wallhaven-jeedjw.jpg",
-  "wallhaven-jee86m.jpg",
-  "wallhaven-gwwdm3.png",
-  "wallhaven-gwpgv3.jpg",
-  "wallhaven-e883zo.jpg",
-  "wallhaven-d838pm.png",
-  "wallhaven-9oovg8.jpg",
-  "wallhaven-9ode5x.jpg",
-  "wallhaven-8gg5v2.png",
-  "wallhaven-8gg1do.jpg",
-  "wallhaven-8geypo.png",
-  "wallhaven-5yzpe5.jpg",
-  "wallhaven-5yzd98.png",
-  "wallhaven-3qqqkv.jpg",
-  "wallhaven-3qqlzv.png",
-  "wallhaven-21yp59.jpg",
-  "wallhaven-211xrg.jpg",
-  "reze-chainsaw-man-reze-arc-movie-8k-wallpaper-uhdpaper.com-87@5@i.jpg",
-  "random_wallpaper.jpg",
-  "iQNsuIC.png",
-  "fiHyx5j.png",
-  "cornelius-dammrich-2003-mainshot-crop-hd-04.jpg",
-  "cNL7ZMd.png",
-  "WitchBroom_Meyers_6043.jpg",
-  "MlizWNJ.png",
-  "MXBpbZp.png",
-  "Imagen no guardada 2.png",
-  "Gz7iqLDa8AA7eZ1.jpg",
-  "GyUrrjIa4AA2LlJ.jpg",
-  "Gvz3QIjbYAAymrY.jpg",
-  "GvLu6Nza0AAEOW_.jpg",
-  "Gu0T9O7X0AA_1IH.jpg",
-  "Green_Peace.png",
-  "GrUglH4asAALkm8.jpg",
-  "GnUpeXQaAAA3I_z.jpg",
-  "GmH5RD4bcAMigfh.jpg",
-  "GfKoBULakAAqYIZ.jpg",
-  "GfJxoaVboAAeEjY.jpg",
-  "GeOeVabWQAAdDn2.jpg",
-  "GRKhVw7acAALFuA.jpg",
-  "GRKhVw7acAALFuA-colorized.png",
-  "G5uBml1W8AA-m9P.jpg",
-  "G5uBmivWkAAQ0ue.jpg",
-  "G5uBmiuXUAAhFRP.jpg",
-  "G5uBmitWkAAyk8s.jpg",
-  "F5u9L4iagAAcmDb.jpg",
-  "Angel1.png",
-  "98904035_p0.jpg",
-  "93165067_p1.jpg",
-  "87952141_p7.jpg",
-  "79721237_p0.jpg",
-  "137722971_p0.jpg",
-  "136268202_p0.png",
-  "136233360_p0.jpg",
-  "133762379_p0.jpg",
-  "132704739_p0.jpg",
-  "124929545_p0.png",
-  "124110783_p0.png",
-  "116327446_p1.jpg",
-  "110947747_p0.png",
-  "1004017-colorized.png"
+const WALLS = [{"f":"wallhaven-qrpdz7.jpg","w":8077,"h":4632,"kb":5851,"t":"d","c":"cyan","a":"#5cd9d9","p":["#151b16","#5cd9d9","#20453d","#609486"],"n":1},{"f":"wallhaven-d8v5jm.jpg","w":7559,"h":4252,"kb":3397,"t":"d","c":"blue","a":"#76a5f3","p":["#04091d","#77a6f3","#505882","#1e4473"],"n":1},{"f":"wallhaven-3qgq53.png","w":6068,"h":2856,"kb":7063,"t":"d","c":"violet","a":"#c669a5","p":["#18171c","#663655","#838d8d","#49555d"],"n":1},{"f":"wallhaven-jed6jm.jpg","w":4096,"h":2385,"kb":9668,"t":"d","c":"green","a":"#98c651","p":["#0d1107","#24362e","#4b5a59","#88918b"],"n":1},{"f":"wallhaven-xezl3v.jpg","w":4096,"h":2304,"kb":1038,"t":"d","c":"mono","a":"#c6a9c1","p":["#1d1a16","#a0889c","#70616c","#483e41"],"n":1},{"f":"wallhaven-e8r79k.jpg","w":4096,"h":2304,"kb":1269,"t":"d","c":"red","a":"#c6562d","p":["#51181b","#9e4524","#141414","#cf9c4c"],"n":1},{"f":"wallhaven-3q7x93.jpg","w":4096,"h":2304,"kb":4610,"t":"d","c":"blue","a":"#c62b42","p":["#2c4463","#8d1f2f","#15141d","#747a94"],"n":1},{"f":"wallhaven-7jxlwe.jpg","w":4096,"h":2304,"kb":409,"t":"d","c":"red","a":"#c65a4b","p":["#312928","#612c25","#74534f","#b5827d"],"n":1},{"f":"wallhaven-yq9wmd.jpg","w":4096,"h":1748,"kb":419,"t":"d","c":"blue","a":"#7890c6","p":["#252326","#3f4347","#676b68","#141821"],"n":1},{"f":"wallhaven-vp26g5.png","w":4091,"h":2500,"kb":7714,"t":"d","c":"red","a":"#c61e29","p":["#150305","#8f161e","#392a33","#614d53"],"n":1},{"f":"Konachan.com - 407548 tagme.jpg","w":4087,"h":2376,"kb":3980,"t":"d","c":"blue","a":"#4c80c6","p":["#121d29","#30507c","#88a5ca","#5c7ea3"],"n":1},{"f":"wallhaven-289x2m.jpg","w":3840,"h":2160,"kb":1529,"t":"d","c":"amber","a":"#c6975f","p":["#15110e","#715636","#b4a17b","#413324"],"n":1},{"f":"wallhaven-jer8vp.jpg","w":3840,"h":2076,"kb":5950,"t":"d","c":"blue","a":"#208bc6","p":["#0d3850","#051725","#556575","#7c8b83"],"n":1},{"f":"wallhaven-k8dj91.jpg","w":3840,"h":2160,"kb":1359,"t":"d","c":"mono","a":"#c69395","p":["#0f1012","#493637","#8b7f74","#ccc8b3"],"n":1},{"f":"Eva.png","w":3840,"h":2160,"kb":14701,"t":"d","c":"red","a":"#f59f5b","p":["#20131b","#f59f5c","#712425","#b4493d"],"n":1},{"f":"wallhaven-pom2le.png","w":5839,"h":3284,"kb":15072,"t":"l","c":"mono","a":"#d8d3d8","p":["#282728","#4f4d4f","#c1c1c2","#999799"],"n":1},{"f":"wallhaven-pomr6m.jpg","w":5120,"h":2880,"kb":5125,"t":"l","c":"blue","a":"#2d69df","p":["#2d69df","#2960a4","#97b6f1","#5f93db"],"n":1},{"f":"wallhaven-qd8v8d.png","w":3840,"h":2160,"kb":14894,"t":"d","c":"cyan","a":"#72aed3","p":["#213632","#72aed3","#60745d","#849685"],"n":1},{"f":"wallhaven-7jxg59.jpg","w":3840,"h":2160,"kb":8189,"t":"l","c":"amber","a":"#536ab2","p":["#eeefc8","#536ab2","#c56ca3","#95aaba"],"n":1},{"f":"wallhaven-6ly77w.jpg","w":3840,"h":2160,"kb":2190,"t":"d","c":"amber","a":"#c6ab5f","p":["#16150e","#907c45","#534926","#c1af71"],"n":1},{"f":"wallhaven-jerw1y.jpg","w":3500,"h":1748,"kb":2506,"t":"l","c":"amber","a":"#c6a942","p":["#6e5e25","#ae9c5e","#a7c0e8","#13120f"],"n":1},{"f":"wallhaven-gwvw8q.jpg","w":3253,"h":1664,"kb":4449,"t":"l","c":"amber","a":"#afb078","p":["#8b885b","#afb078","#282822","#545538"],"n":1},{"f":"wallhaven-8g88q2.jpg","w":2759,"h":1555,"kb":1077,"t":"d","c":"cyan","a":"#76b8c6","p":["#54717d","#38575e","#18201d","#9cae96"],"n":1},{"f":"wallhaven-lydrdy.jpg","w":2500,"h":1404,"kb":2483,"t":"d","c":"cyan","a":"#75c6bc","p":["#6e9187","#233b38","#0e1211","#4f675e"],"n":1},{"f":"wallhaven-xew98d.jpg","w":6688,"h":3762,"kb":6722,"t":"d","c":"green","a":"#95c66a","p":["#0a0b09","#323927","#49503d","#151c0f"],"n":1},{"f":"wallhaven-ogjjpm.jpg","w":6048,"h":3725,"kb":16443,"t":"d","c":"amber","a":"#c67713","p":["#1a1b08","#91570e","#57420b","#0a0b04"],"n":1},{"f":"wallhaven-21j38m.jpg","w":5599,"h":3149,"kb":7029,"t":"d","c":"mono","a":"#d1d8d5","p":["#383a39","#919191","#6a6a6a","#1f2020"],"n":1},{"f":"wallhaven-8gpx71.jpg","w":4378,"h":2919,"kb":1387,"t":"d","c":"amber","a":"#e59e6d","p":["#0c151b","#e59e6d","#9f6d59","#524747"],"n":1},{"f":"wallhaven-k8rkzq.jpg","w":4000,"h":2471,"kb":5069,"t":"d","c":"blue","a":"#c6ad74","p":["#2a3046","#83724d","#181a26","#4d4b48"],"n":1},{"f":"wallhaven-1qlx1v.jpg","w":4000,"h":2471,"kb":4812,"t":"d","c":"blue","a":"#3b68c6","p":["#282d36","#284685","#627ba6","#8e9eb5"],"n":1},{"f":"wallhaven-rq6qzq.png","w":4000,"h":2200,"kb":13965,"t":"d","c":"blue","a":"#3b6bad","p":["#092334","#3c6cad","#000102","#1d4a76"],"n":1},{"f":"wallhaven-mlr9v8.jpg","w":3840,"h":1920,"kb":433,"t":"d","c":"blue","a":"#847ac6","p":["#1a1827","#b0a695","#544d5a","#413540"],"n":1},{"f":"wallhaven-yqwmod.jpg","w":6336,"h":2688,"kb":5646,"t":"d","c":"mono","a":"#95c6c6","p":["#060606","#2c2724","#161314","#030404"],"n":1},{"f":"wallhaven-xeko23.png","w":6016,"h":3388,"kb":6635,"t":"d","c":"red","a":"#f7213b","p":["#08090b","#dc1226","#810f1c","#f7223c"],"n":1},{"f":"wallhaven-gwde5e.png","w":4800,"h":2700,"kb":1393,"t":"d","c":"blue","a":"#375bc6","p":["#000000","#172653","#4f69a0","#c9d2e2"],"n":1},{"f":"wallhaven-eojxkk.jpg","w":4375,"h":2461,"kb":2975,"t":"d","c":"blue","a":"#6692c6","p":["#1c2030","#2c3c5b","#415d7e","#212e4a"],"n":1},{"f":"wallhaven-gwv563.png","w":3840,"h":2400,"kb":7273,"t":"d","c":"blue","a":"#1b5cc6","p":["#010823","#123d83","#131d55","#644390"],"n":1},{"f":"wallhaven-qrow67.png","w":3840,"h":2161,"kb":9892,"t":"d","c":"mono","a":"#d1d8d8","p":["#000000","#1e1f1f","#89898a","#434344"],"n":1},{"f":"wallhaven-5yp7j8.jpg","w":3840,"h":2160,"kb":8469,"t":"d","c":"violet","a":"#c6347c","p":["#0d0a20","#95275d","#ee78aa","#460832"],"n":1},{"f":"wallhaven-6ly7yw.png","w":3840,"h":2160,"kb":2442,"t":"d","c":"mono","a":"#d8d2d2","p":["#010101","#464444","#c5c3c3","#2c2b2b"],"n":1},{"f":"wallhaven-qrpwk5.jpg","w":3840,"h":2076,"kb":4971,"t":"d","c":"blue","a":"#1d5bc6","p":["#070911","#071630","#050d21","#050506"],"n":1},{"f":"wallhaven-jedz2y.png","w":3200,"h":1800,"kb":1067,"t":"d","c":"blue","a":"#7285c6","p":["#313955","#647491","#a8a0ae","#e5c4b8"],"n":1},{"f":"wallhaven-rqekpj.jpg","w":6000,"h":3000,"kb":11364,"t":"d","c":"blue","a":"#99b5c6","p":["#3e4a53","#697c88","#111113","#9aa9b6"],"n":1},{"f":"wallhaven-ogjk97.jpg","w":6000,"h":3000,"kb":13986,"t":"d","c":"mono","a":"#d8cfae","p":["#27322e","#d8cfae","#595d51","#9a9883"],"n":1},{"f":"wallhaven-qrpxzd.jpg","w":5376,"h":3024,"kb":9098,"t":"d","c":"blue","a":"#5386c6","p":["#262b36","#3b5f8d","#554b4b","#5c80ad"],"n":1},{"f":"127882949_p0.png","w":4608,"h":2592,"kb":15900,"t":"d","c":"mono","a":"#d8c6c1","p":["#0e0e0e","#857a77","#464140","#292728"],"n":1},{"f":"Screenshot_ksk_gtr_nismo_r35_wide_gt7_shutoko_revival_project_094_ptb1_4-9-126-3-21-46_NR.jpg","w":3840,"h":2160,"kb":1652,"t":"d","c":"mono","a":"#c6c677","p":["#050503","#282925","#0e100c","#0b0b08"],"n":1},{"f":"wallhaven-3kxxj6.png","w":3840,"h":2160,"kb":14559,"t":"d","c":"amber","a":"#a97a3e","p":["#291909","#6f471d","#a97a3e","#462d1a"],"n":1},{"f":"139396752_p0.jpg","w":5000,"h":3000,"kb":1253,"t":"d","c":"blue","a":"#346ac9","p":["#01030b","#346ac9","#0c1f5a","#214698"]},{"f":"138032536_p0.jpg","w":2104,"h":1488,"kb":1626,"t":"d","c":"cyan","a":"#42a3c6","p":["#0f242e","#204f60","#9cb8d2","#597e96"]},{"f":"wallhaven-ex.png","w":1920,"h":1080,"kb":540,"t":"d","c":"blue","a":"#448ec6","p":["#152630","#74615a","#3c404a","#0b1720"]},{"f":"Konachan.com - 406226 3d azur_lane blue_eyes blush book bow coca_cola computer doll drink glasses gray_hair hood long_hair original phone qys3 saber shorts touhou watermark.jpg","w":4698,"h":2160,"kb":4576,"t":"d","c":"mono","a":"#a5b0c6","p":["#1a1a1f","#4b505a","#76757b","#a4a3a8"]},{"f":"wallhaven-7jeozo.jpg","w":1920,"h":1080,"kb":316,"t":"d","c":"red","a":"#c6425c","p":["#272226","#0f0507","#5d6260","#8e9c98"]},{"f":"wallhaven-w5d3wp.jpg","w":6000,"h":4000,"kb":5568,"t":"d","c":"mono","a":"#95c618","p":["#090d02","#271c13","#0c1002","#070a02"]},{"f":"wallhaven-lyjvl2.jpg","w":3840,"h":2160,"kb":11526,"t":"d","c":"amber","a":"#c69026","p":["#0f0c03","#af9633","#503e19","#8a641b"]},{"f":"wallhaven-og6jkp.png","w":2560,"h":1440,"kb":500,"t":"d","c":"blue","a":"#6208c6","p":["#2d1525","#4d079c","#082a71","#675643"]},{"f":"wallhaven-6lpw2w.png","w":3840,"h":2160,"kb":8853,"t":"d","c":"mono","a":"#59c693","p":["#000000","#27322e","#667278","#0e1f17"]},{"f":"wallhaven-d8oegm.jpg","w":1920,"h":1080,"kb":1650,"t":"d","c":"blue","a":"#4659c6","p":["#1e2350","#334190","#010102","#a2a382"]},{"f":"wallhaven-lyj2ky.jpg","w":2048,"h":2048,"kb":868,"t":"d","c":"cyan","a":"#8fc1f0","p":["#162022","#8fc1f0","#3b4f60","#28353c"]},{"f":"wallhaven-jey1qy.jpg","w":4096,"h":2160,"kb":5967,"t":"d","c":"blue","a":"#a157c6","p":["#0d0710","#22283b","#4e4d5c","#776b76"]},{"f":"wallhaven-k8lxzq.png","w":1920,"h":1080,"kb":2546,"t":"d","c":"mono","a":"#89c66b","p":["#1d1f1e","#3c453f","#090d07","#222422"]},{"f":"wallhaven-21oyv6.jpg","w":3840,"h":2160,"kb":823,"t":"d","c":"mono","a":"#4242c6","p":["#282727","#020206","#534f4f","#807c78"]},{"f":"zzzzz.png","w":6328,"h":3488,"kb":2018,"t":"d","c":"amber","a":"#fcb738","p":["#240c02","#fcb738","#773e11","#ac7322"]},{"f":"wallhaven-gw2yqe.jpg","w":3840,"h":2160,"kb":2269,"t":"d","c":"amber","a":"#c6874e","p":["#261914","#613a22","#895d36","#030306"]},{"f":"wallhaven-poy1zj.png","w":3840,"h":2160,"kb":4348,"t":"d","c":"mono","a":"#d8d8d8","p":["#020202","#606060","#1d1d1d","#030303"]},{"f":"wallhaven-k82231.png","w":3636,"h":3636,"kb":10749,"t":"d","c":"blue","a":"#335bc6","p":["#03050b","#1a2e64","#768f7f","#0f1a37"]},{"f":"wallhaven-og2yem.jpg","w":3840,"h":2160,"kb":1574,"t":"d","c":"cyan","a":"#65afc6","p":["#0e0d0f","#3c6775","#2a383d","#151b1e"]},{"f":"wallhaven-gw2gyq.png","w":3840,"h":2160,"kb":3098,"t":"d","c":"mono","a":"#c6aaa2","p":["#060506","#98827c","#2c2a2d","#131517"]},{"f":"wallhaven-7jr7gv.jpg","w":3840,"h":1649,"kb":799,"t":"d","c":"amber","a":"#c67d49","p":["#332115","#8f5a35","#6f4126","#20150f"]},{"f":"wallhaven-ml2ey9.png","w":3840,"h":2160,"kb":2349,"t":"d","c":"mono","a":"#d8d8d8","p":["#000000","#c8c8c8","#2e2e2e","#969696"]},{"f":"wallhaven-8gr6go.png","w":1920,"h":2793,"kb":2791,"t":"d","c":"blue","a":"#4779c6","p":["#0d101b","#182943","#656a78","#3c455c"]},{"f":"wallhaven-zp523j.jpg","w":5200,"h":3250,"kb":5057,"t":"d","c":"cyan","a":"#67a7c6","p":["#243a45","#090f15","#6b8490","#15242d"]},{"f":"2eddd5a9254c48539ea7597a1f0dbd34.webp","w":4665,"h":3316,"kb":651,"t":"d","c":"blue","a":"#2446c6","p":["#162a77","#3145a0","#0a1035","#6584cb"]},{"f":"wallhaven-d8wvxo.jpg","w":2560,"h":1440,"kb":813,"t":"d","c":"mono","a":"#bbcbd8","p":["#0f1013","#555e64","#373a3d","#7e8992"]},{"f":"wallhaven-rqjj3j.png","w":3636,"h":2424,"kb":17907,"t":"d","c":"mono","a":"#c6a497","p":["#101115","#61504a","#363030","#1e1e23"]},{"f":"wallhaven-jev1dy.png","w":1920,"h":1080,"kb":3077,"t":"d","c":"cyan","a":"#6cc6b7","p":["#0b181d","#4f9186","#354a49","#050608"]},{"f":"82479c589f94f7dbe2ad57474cd3a6b2.webp","w":3440,"h":1440,"kb":297,"t":"d","c":"amber","a":"#c69775","p":["#24201e","#584334","#988a6c","#c5b995"]},{"f":"87123bcb8a43121a72293abc069aeb10.webp","w":8000,"h":4500,"kb":1115,"t":"d","c":"cyan","a":"#249ac6","p":["#0e5474","#1b7495","#072841","#43a5b7"]},{"f":"0603d398cfb2bb0d2f3ad6c5d8eed54b.webp","w":3200,"h":1800,"kb":259,"t":"d","c":"red","a":"#c65f74","p":["#524b69","#884150","#292231","#ad858e"]},{"f":"Screenshot_sw_nissan_silvia_s14_behrman_shutoko_revival_project_094_ptb1_8-4-126-0-25-56.png","w":3840,"h":2160,"kb":7032,"t":"d","c":"mono","a":"#c6bea0","p":["#060606","#2f2d26","#92928d","#4f4c44"]},{"f":"wallhaven-e8ejjw.jpg","w":2560,"h":1700,"kb":35,"t":"d","c":"blue","a":"#346ff0","p":["#183aa3","#356ff0","#000410","#06174a"]},{"f":"wallhaven-lyk5eq.jpg","w":2560,"h":1700,"kb":526,"t":"d","c":"amber","a":"#ce854a","p":["#3a2b22","#ce864a","#394e53","#6b4c38"]},{"f":"wallhaven-oglrv9.jpg","w":6000,"h":4000,"kb":1871,"t":"d","c":"cyan","a":"#67bec6","p":["#0c1617","#484742","#c9cbca","#263232"]},{"f":"wallhaven-8gd69k.jpg","w":1893,"h":4096,"kb":151,"t":"d","c":"blue","a":"#3c58c6","p":["#000000","#1e2c63","#4b4b89","#101b43"]},{"f":"wallhaven-rqod21.png","w":1920,"h":1080,"kb":2810,"t":"d","c":"green","a":"#0000c6","p":["#000015","#538a4b","#8db87a","#153827"]},{"f":"wallhaven-3q5lmy.jpg","w":2540,"h":1350,"kb":407,"t":"d","c":"red","a":"#df7d20","p":["#000000","#df7d21","#3a0301","#a94a09"]},{"f":"wallhaven-vpyqm8.jpg","w":3840,"h":2160,"kb":2637,"t":"d","c":"red","a":"#ed051f","p":["#340d16","#ed0520","#730a1b","#fb6036"]},{"f":"wallhaven-qrg9g7.jpg","w":3840,"h":1646,"kb":1405,"t":"d","c":"blue","a":"#3889c6","p":["#10202f","#1a3f5b","#466374","#708793"]},{"f":"wallhaven-5ykdq8.png","w":2560,"h":1440,"kb":4618,"t":"d","c":"blue","a":"#678dc6","p":["#010102","#2b3b53","#666e8e","#a79bbc"]},{"f":"wallhaven-7j1d73.jpg","w":3840,"h":2160,"kb":783,"t":"d","c":"cyan","a":"#3c9cc6","p":["#0a1a21","#374349","#687982","#1e2e34"]},{"f":"wallhaven-k81yq6.jpg","w":8004,"h":3406,"kb":5614,"t":"d","c":"amber","a":"#a1c4d8","p":["#283528","#a1c4d8","#524d44","#84827d"]},{"f":"wallhaven-powqje.jpg","w":4096,"h":1974,"kb":475,"t":"d","c":"blue","a":"#657cc6","p":["#000000","#4b5c93","#1f1b37","#769890"]},{"f":"wallhaven-lywevp.jpg","w":3840,"h":2160,"kb":4069,"t":"d","c":"blue","a":"#578ac6","p":["#1a293b","#0d1114","#2b3a4e","#121a21"]},{"f":"wallhaven-yqey3l.jpg","w":1920,"h":1280,"kb":97,"t":"d","c":"blue","a":"#758bc6","p":["#232428","#353f5a","#6b6b8a","#bc8f9a"]},{"f":"wallhaven-xe7vkl.jpg","w":5000,"h":3333,"kb":941,"t":"d","c":"red","a":"#deb9ac","p":["#313439","#deb9ac","#0a0f11","#a29298"]},{"f":"wallhaven-1qdz21.png","w":3840,"h":2160,"kb":16443,"t":"d","c":"blue","a":"#065aad","p":["#065bad","#0a3e72","#3d77ac","#6f99c3"]},{"f":"120523661_p0.jpg","w":4000,"h":2250,"kb":7494,"t":"d","c":"cyan","a":"#45b8c6","p":["#363535","#3997a3","#76a59c","#4a7784"]},{"f":"137155645_p0.jpg","w":6000,"h":3000,"kb":11648,"t":"d","c":"mono","a":"#99c6ba","p":["#101211","#364844","#719289","#263330"]},{"f":"142335017_p0.jpg","w":2150,"h":3508,"kb":1509,"t":"d","c":"blue","a":"#2862c6","p":["#1a3f7f","#172052","#191919","#577db3"]},{"f":"anime-anime-girls-fate-series-saber-wallpaper-d93506822bb3d48fecc62a32ffe5e43f.jpg","w":2500,"h":1200,"kb":186,"t":"d","c":"mono","a":"#c5cdd8","p":["#111111","#787d84","#35373b","#040404"]},{"f":"zGfbjaw.png","w":1920,"h":1080,"kb":1627,"t":"d","c":"blue","a":"#2f74c5","p":["#2f74c5","#15439b","#1a236d","#b0bfde"]},{"f":"wallpaper814.png","w":2560,"h":1440,"kb":6124,"t":"d","c":"mono","a":"#c6a2c6","p":["#4b4e52","#0b090b","#6e7074","#2a2a2d"]},{"f":"wallpaper810.png","w":2560,"h":1440,"kb":7127,"t":"d","c":"mono","a":"#c695c6","p":["#080608","#282529","#6a6b6f","#49494d"]},{"f":"wallpaper806.png","w":3840,"h":2160,"kb":9027,"t":"d","c":"mono","a":"#c6aa9f","p":["#2b2927","#a18a81","#62514b","#c2bab7"]},{"f":"wallpaper721.png","w":3840,"h":2160,"kb":8796,"t":"l","c":"cyan","a":"#70c6bb","p":["#192a2c","#4c867e","#305555","#84a9a8"]},{"f":"wallpaper697.png","w":3840,"h":2160,"kb":8964,"t":"d","c":"amber","a":"#c68948","p":["#362514","#7b552d","#a88e5b","#c8b682"]},{"f":"wallpaper666.png","w":2560,"h":1440,"kb":5195,"t":"d","c":"green","a":"#c6ae8b","p":["#445054","#917f66","#bdbda1","#5a786b"]},{"f":"wallpaper3370.png","w":3840,"h":2160,"kb":15192,"t":"l","c":"mono","a":"#c6cad8","p":["#d4d9e8","#1b1f1b","#4a4e52","#70666b"]},{"f":"wallpaper3322.png","w":3840,"h":2160,"kb":12861,"t":"d","c":"mono","a":"#c6aa84","p":["#787168","#15120e","#bbada2","#383e3b"]},{"f":"wallpaper3315.png","w":2560,"h":1440,"kb":5148,"t":"l","c":"mono","a":"#8cadc6","p":["#38454f","#67757e","#94a2ac","#b5c3cb"]},{"f":"wallpaper3198.png","w":2560,"h":1440,"kb":6786,"t":"d","c":"red","a":"#ab1e20","p":["#a89a8f","#ab1e21","#121c1e","#742426"]},{"f":"wallpaper2222.png","w":3840,"h":2160,"kb":14133,"t":"d","c":"mono","a":"#a5bec6","p":["#141718","#5a5753","#343838","#97928e"]},{"f":"wallpaper2106.png","w":2560,"h":1440,"kb":5437,"t":"l","c":"red","a":"#e36d54","p":["#e36d54","#be4a43","#473438","#874644"]},{"f":"wallpaper2088.png","w":3840,"h":2160,"kb":11546,"t":"d","c":"amber","a":"#c6c285","p":["#5a5e3b","#8c895e","#2d2c24","#cbc6ab"]},{"f":"wallpaper177.png","w":2560,"h":1440,"kb":5925,"t":"d","c":"blue","a":"#447cc6","p":["#263745","#0b1420","#586571","#788a94"]},{"f":"wallhaven-xeeomd.jpg","w":3840,"h":2160,"kb":5341,"t":"d","c":"cyan","a":"#a8525b","p":["#a8525b","#375b6c","#706f75","#7a4e5c"]},{"f":"wallhaven-xe6qdv.png","w":4000,"h":3000,"kb":13022,"t":"d","c":"red","a":"#b96e54","p":["#2c3345","#b96e54","#846c69","#101620"]},{"f":"wallhaven-x866ko.jpg","w":4096,"h":2732,"kb":9761,"t":"d","c":"amber","a":"#c68b5b","p":["#211814","#835c3c","#4d3321","#35261c"]},{"f":"wallhaven-w55zwx.png","w":3200,"h":1800,"kb":9323,"t":"d","c":"mono","a":"#d8bdd8","p":["#080708","#464747","#c7c6c7","#919091"]},{"f":"wallhaven-w55o3q.png","w":1920,"h":1080,"kb":2451,"t":"d","c":"cyan","a":"#0879c6","p":["#021c2e","#254659","#576c79","#000c19"]},{"f":"wallhaven-w55m8x.jpg","w":3840,"h":2160,"kb":3643,"t":"d","c":"blue","a":"#bb7152","p":["#122c48","#bb7253","#010206","#894b42"]},{"f":"wallhaven-w557rr.jpg","w":3840,"h":2046,"kb":2486,"t":"d","c":"blue","a":"#6180c6","p":["#5069a3","#364b7c","#121d3b","#8e9ed4"]},{"f":"wallhaven-vqqkk8.jpg","w":3584,"h":2016,"kb":956,"t":"d","c":"blue","a":"#d57545","p":["#101b2d","#d57546","#5d6171","#edf1f7"]},{"f":"wallhaven-vpz668.jpg","w":3840,"h":2160,"kb":3045,"t":"d","c":"green","a":"#c6c19f","p":["#0d0f0c","#5c604a","#32362c","#99957b"]},{"f":"wallhaven-vpqk88.png","w":3036,"h":1929,"kb":8250,"t":"l","c":"mono","a":"#c097c6","p":["#070606","#59465c","#e4e0db","#6f7374"]},{"f":"wallhaven-vppwv3.jpg","w":3840,"h":2333,"kb":1425,"t":"d","c":"blue","a":"#5077b1","p":["#181f2f","#5077b1","#33507e","#7fa2d4"]},{"f":"wallhaven-vpp19p.jpg","w":3840,"h":2160,"kb":1583,"t":"d","c":"mono","a":"#c6b692","p":["#9c9a93","#847961","#2d333a","#565450"]},{"f":"wallhaven-rqgp7j.jpg","w":3840,"h":2160,"kb":4309,"t":"d","c":"red","a":"#c66978","p":["#0c0d0e","#5e3239","#322024","#744a51"]},{"f":"wallhaven-qrzz57.jpg","w":3840,"h":2160,"kb":2053,"t":"d","c":"mono","a":"#768fc6","p":["#17181a","#313b52","#18181a","#171719"]},{"f":"wallhaven-qrjxdq.jpg","w":5000,"h":2790,"kb":7565,"t":"d","c":"cyan","a":"#71b5c6","p":["#406670","#2a434e","#a4d2b6","#7cad8d"]},{"f":"wallhaven-polerm.jpg","w":5120,"h":2880,"kb":6956,"t":"d","c":"cyan","a":"#c6927b","p":["#4c6475","#896555","#28292c","#ae9c90"]},{"f":"wallhaven-ogylom.png","w":1920,"h":1080,"kb":397,"t":"d","c":"mono","a":"#d8d8d8","p":["#000000","#b1b1b1","#868686","#dadada"]},{"f":"wallhaven-ml3prm.jpg","w":2048,"h":1152,"kb":471,"t":"d","c":"red","a":"#b94228","p":["#2e2824","#b94228","#c0a48e","#7f4b3b"]},{"f":"wallhaven-lyz6pl.jpg","w":2000,"h":1125,"kb":633,"t":"d","c":"cyan","a":"#6cbbc6","p":["#254044","#527578","#121d1d","#9bbbbe"]},{"f":"wallhaven-jewvzy.jpg","w":6666,"h":3527,"kb":3922,"t":"d","c":"red","a":"#c65b6b","p":["#27282a","#7a3842","#8a7e98","#705770"]},{"f":"wallhaven-jeew7y.jpg","w":5120,"h":2596,"kb":7318,"t":"d","c":"amber","a":"#c6ba62","p":["#161a08","#635d31","#8e8a57","#cbccab"]},{"f":"wallhaven-jeeq3q.png","w":1920,"h":1080,"kb":47,"t":"d","c":"blue","a":"#6231c6","p":["#0c092d","#381c71","#211a4d","#553781"]},{"f":"wallhaven-jeej1q.jpg","w":3636,"h":2045,"kb":800,"t":"d","c":"blue","a":"#7972c6","p":["#353257","#5c507b","#130c17","#997580"]},{"f":"wallhaven-jeedjw.jpg","w":9457,"h":5324,"kb":9724,"t":"l","c":"blue","a":"#da917f","p":["#808793","#da917f","#1a2e42","#4a5867"]},{"f":"wallhaven-jee86m.jpg","w":9032,"h":4796,"kb":10649,"t":"d","c":"amber","a":"#a8805e","p":["#575a57","#a8805e","#3c3930","#6d4c39"]},{"f":"wallhaven-gwwdm3.png","w":2560,"h":1080,"kb":1942,"t":"d","c":"amber","a":"#63c600","p":["#020400","#9e7357","#646261","#eac5a3"]},{"f":"wallhaven-gwpgv3.jpg","w":8000,"h":4500,"kb":9719,"t":"d","c":"amber","a":"#fbec90","p":["#3e3233","#fbec91","#7b6c63","#b39675"]},{"f":"wallhaven-e883zo.jpg","w":6462,"h":3564,"kb":17630,"t":"d","c":"red","a":"#c66f5e","p":["#28201e","#6b3c33","#9a8982","#6e6c6f"]},{"f":"wallhaven-d838pm.png","w":2560,"h":1440,"kb":7243,"t":"d","c":"green","a":"#7ab9c6","p":["#10120b","#517b84","#464f3d","#a1beaf"]},{"f":"wallhaven-9oovg8.jpg","w":1920,"h":1080,"kb":1426,"t":"d","c":"blue","a":"#2665c6","p":["#081529","#1c324d","#673e4c","#18243b"]},{"f":"wallhaven-9ode5x.jpg","w":6000,"h":2878,"kb":4964,"t":"d","c":"blue","a":"#6f98c6","p":["#516980","#33465b","#13191f","#9b9fb0"]},{"f":"wallhaven-8gg5v2.png","w":1920,"h":1080,"kb":627,"t":"d","c":"blue","a":"#0276c6","p":["#02558f","#002e62","#000824","#33a7ca"]},{"f":"wallhaven-8gg1do.jpg","w":4096,"h":2160,"kb":1059,"t":"d","c":"blue","a":"#3384c6","p":["#536c78","#112c42","#070714","#84858a"]},{"f":"wallhaven-8geypo.png","w":2730,"h":1536,"kb":3172,"t":"d","c":"blue","a":"#3a2ec6","p":["#15013d","#2b2292","#6650ae","#1a0d6a"]},{"f":"wallhaven-5yzpe5.jpg","w":3840,"h":1920,"kb":3068,"t":"d","c":"cyan","a":"#77bcc6","p":["#090d0f","#528289","#293e40","#8abcbf"]},{"f":"wallhaven-5yzd98.png","w":2730,"h":1600,"kb":4154,"t":"d","c":"cyan","a":"#2a91c6","p":["#1b5d7f","#437299","#04080e","#755d75"]},{"f":"wallhaven-3qqqkv.jpg","w":3000,"h":1686,"kb":4856,"t":"d","c":"green","a":"#60c685","p":["#182323","#326745","#6fad77","#244535"]},{"f":"wallhaven-3qqlzv.png","w":1920,"h":1080,"kb":1730,"t":"d","c":"mono","a":"#c6373c","p":["#090907","#56181a","#514f4d","#322e2c"]},{"f":"wallhaven-21yp59.jpg","w":4000,"h":2500,"kb":4455,"t":"d","c":"cyan","a":"#66a0b2","p":["#66a0b2","#417682","#0c1115","#2d4d57"]},{"f":"wallhaven-211xrg.jpg","w":5217,"h":3234,"kb":2710,"t":"l","c":"blue","a":"#0039c6","p":["#eabc9a","#00091f","#343c4b","#c99788"]},{"f":"reze-chainsaw-man-reze-arc-movie-8k-wallpaper-uhdpaper.com-87@5@i.jpg","w":7680,"h":4320,"kb":4195,"t":"d","c":"blue","a":"#217bc6","p":["#092135","#c7b292","#8f7b74","#4a4058"]},{"f":"random_wallpaper.jpg","w":2250,"h":1500,"kb":1562,"t":"l","c":"cyan","a":"#3c8ac6","p":["#102842","#235174","#96e0f4","#61a7c9"]},{"f":"iQNsuIC.png","w":1920,"h":1080,"kb":2730,"t":"d","c":"cyan","a":"#2387c6","p":["#30677d","#0d3148","#759ea6","#9bbcc0"]},{"f":"fiHyx5j.png","w":2560,"h":1440,"kb":3669,"t":"d","c":"blue","a":"#3d6cc6","p":["#131c38","#3d6dc6","#264290","#71aee1"]},{"f":"cornelius-dammrich-2003-mainshot-crop-hd-04.jpg","w":1920,"h":1080,"kb":807,"t":"d","c":"blue","a":"#4774a7","p":["#12131b","#3b5984","#212e4a","#4774a7"]},{"f":"cNL7ZMd.png","w":2560,"h":1440,"kb":2753,"t":"d","c":"mono","a":"#bdcfd8","p":["#151718","#353737","#6d6f6d","#979999"]},{"f":"WitchBroom_Meyers_6043.jpg","w":6043,"h":4010,"kb":3826,"t":"d","c":"red","a":"#c67575","p":["#534b4d","#2e1b1b","#6f8189","#533131"]},{"f":"MlizWNJ.png","w":1920,"h":1080,"kb":4153,"t":"d","c":"blue","a":"#6168c6","p":["#1c1e39","#513e58","#77586d","#373444"]},{"f":"MXBpbZp.png","w":3840,"h":2160,"kb":4412,"t":"d","c":"red","a":"#c6163a","p":["#a0122f","#763339","#2c1d21","#b49195"]},{"f":"Imagen no guardada 2.png","w":1919,"h":1258,"kb":4326,"t":"d","c":"green","a":"#20c391","p":["#111817","#21c391","#1f9167","#136448"]},{"f":"Gz7iqLDa8AA7eZ1.jpg","w":4048,"h":3541,"kb":2850,"t":"l","c":"red","a":"#c63935","p":["#3a353b","#a32f2c","#838174","#bcaa9a"]},{"f":"GyUrrjIa4AA2LlJ.jpg","w":3840,"h":2160,"kb":1101,"t":"d","c":"amber","a":"#c64419","p":["#20201b","#9d3614","#aea58f","#59452d"]},{"f":"Gvz3QIjbYAAymrY.jpg","w":2048,"h":1088,"kb":442,"t":"d","c":"blue","a":"#b53a28","p":["#171d27","#b53b29","#3a3e49","#857c6b"]},{"f":"GvLu6Nza0AAEOW_.jpg","w":2048,"h":1152,"kb":456,"t":"d","c":"red","a":"#c65444","p":["#321d1f","#7d352b","#646348","#394837"]},{"f":"Gu0T9O7X0AA_1IH.jpg","w":3840,"h":2160,"kb":957,"t":"d","c":"red","a":"#c60f0c","p":["#5c0706","#bc936a","#080808","#525447"]},{"f":"Green_Peace.png","w":2024,"h":1219,"kb":3847,"t":"l","c":"green","a":"#66c5ff","p":["#133727","#66c6ff","#a4cb85","#71ad7f"]},{"f":"GrUglH4asAALkm8.jpg","w":3840,"h":2160,"kb":1594,"t":"d","c":"red","a":"#c64938","p":["#4e1d16","#614231","#a68d74","#616f69"]},{"f":"GnUpeXQaAAA3I_z.jpg","w":3840,"h":2160,"kb":1507,"t":"d","c":"amber","a":"#c65557","p":["#21221d","#542425","#4f665b","#8b866e"]},{"f":"GmH5RD4bcAMigfh.jpg","w":2048,"h":1152,"kb":342,"t":"d","c":"cyan","a":"#0fa9c6","p":["#0e131f","#074b58","#5f1d23","#6c7689"]},{"f":"GfKoBULakAAqYIZ.jpg","w":2048,"h":1152,"kb":401,"t":"d","c":"green","a":"#c63d31","p":["#1e261f","#611e18","#a6775b","#455844"]},{"f":"GfJxoaVboAAeEjY.jpg","w":2048,"h":1222,"kb":481,"t":"d","c":"red","a":"#c63e3e","p":["#605d4f","#621f1f","#221c1d","#ba9d8e"]},{"f":"GeOeVabWQAAdDn2.jpg","w":3840,"h":2160,"kb":1813,"t":"d","c":"blue","a":"#3786c6","p":["#19191a","#173853","#707e86","#4d6473"]},{"f":"GRKhVw7acAALFuA.jpg","w":2894,"h":1662,"kb":1402,"t":"d","c":"blue","a":"#2350cd","p":["#2450cd","#26335f","#13181d","#435bba"]},{"f":"GRKhVw7acAALFuA-colorized.png","w":2894,"h":1662,"kb":11899,"t":"d","c":"blue","a":"#7788c6","p":["#4b567d","#1e2228","#3f455d","#32343f"]},{"f":"G5uBml1W8AA-m9P.jpg","w":4096,"h":2560,"kb":1765,"t":"d","c":"mono","a":"#c6b19f","p":["#030303","#38322d","#595a5b","#b5bbb6"]},{"f":"G5uBmivWkAAQ0ue.jpg","w":4096,"h":2560,"kb":1605,"t":"d","c":"mono","a":"#a5b0c6","p":["#575758","#1e2024","#aeaea2","#040404"]},{"f":"G5uBmiuXUAAhFRP.jpg","w":4096,"h":2560,"kb":593,"t":"d","c":"mono","a":"#95c6c6","p":["#282727","#030404","#868784","#171616"]},{"f":"G5uBmitWkAAyk8s.jpg","w":4096,"h":2560,"kb":561,"t":"d","c":"mono","a":"#b9d8b9","p":["#434141","#060706","#90938f","#282626"]},{"f":"F5u9L4iagAAcmDb.jpg","w":2048,"h":1152,"kb":446,"t":"d","c":"red","a":"#c6030f","p":["#10030e","#650208","#5f6053","#39393a"]},{"f":"Angel1.png","w":2248,"h":1096,"kb":2679,"t":"d","c":"amber","a":"#bc9058","p":["#272526","#bc9058","#635443","#190d0c"]},{"f":"98904035_p0.jpg","w":1800,"h":1010,"kb":957,"t":"d","c":"red","a":"#c66051","p":["#1f1615","#a24f42","#483731","#b2988f"]},{"f":"93165067_p1.jpg","w":3258,"h":1677,"kb":9349,"t":"d","c":"amber","a":"#c67c4f","p":["#434239","#71472d","#1e1a15","#bcb788"]},{"f":"87952141_p7.jpg","w":2048,"h":2048,"kb":3448,"t":"d","c":"blue","a":"#6385c6","p":["#1c1c23","#2c3b58","#51627d","#8c97a7"]},{"f":"79721237_p0.jpg","w":3678,"h":2447,"kb":5307,"t":"d","c":"mono","a":"#8991c6","p":["#12131a","#40454c","#9aa3a7","#777f81"]},{"f":"137722971_p0.jpg","w":3840,"h":2160,"kb":15304,"t":"l","c":"amber","a":"#dc933b","p":["#9c732f","#dc933b","#593919","#e2c270"]},{"f":"136268202_p0.png","w":4000,"h":2097,"kb":16287,"t":"d","c":"red","a":"#c6af0b","p":["#f8f3f6","#110f01","#9c687d","#c9b2be"]},{"f":"136233360_p0.jpg","w":3000,"h":1466,"kb":966,"t":"d","c":"blue","a":"#c67049","p":["#1f384b","#85422a","#0a0f13","#9f5a3b"]},{"f":"133762379_p0.jpg","w":2800,"h":1980,"kb":9627,"t":"d","c":"blue","a":"#869dc6","p":["#292b33","#586782","#898b9e","#c9cbd4"]},{"f":"132704739_p0.jpg","w":1920,"h":1135,"kb":2254,"t":"d","c":"red","a":"#c61322","p":["#281f2f","#960f1a","#0b0001","#5e0b15"]},{"f":"124929545_p0.png","w":3366,"h":1700,"kb":8043,"t":"d","c":"blue","a":"#2d7ec6","p":["#1d4253","#0c2134","#855546","#4f5f60"]},{"f":"124110783_p0.png","w":4932,"h":2050,"kb":12389,"t":"d","c":"mono","a":"#c6a385","p":["#21201d","#917761","#564d44","#ceb39c"]},{"f":"116327446_p1.jpg","w":3840,"h":2160,"kb":1476,"t":"d","c":"blue","a":"#5688bf","p":["#5688bf","#375a87","#102045","#93f4fb"]},{"f":"110947747_p0.png","w":3890,"h":2490,"kb":9530,"t":"d","c":"mono","a":"#d8c0ce","p":["#1c1a18","#b6a2ad","#847681","#5a515a"]},{"f":"1004017-colorized.png","w":1920,"h":1097,"kb":2156,"t":"d","c":"blue","a":"#8998c6","p":["#2a2c3a","#6b779b","#464f6a","#969eba"]}];
+
+const FEATURED_NAMES = [
+  'wallhaven-qrpdz7.jpg',
+  'wallhaven-ogjjpm.jpg',
+  'wallhaven-pomr6m.jpg',
+  'Eva.png',
+  'wallhaven-gwde5e.png',
+  'wallhaven-rqekpj.jpg'
 ];
 
-function getCategory(name) {
-  if (name.startsWith('wallhaven')) return 'wallhaven';
-  if (/(_p\d|_p0|pixiv|anime|Angel|reze|fate|konachan|azur_lane|touhou)/i.test(name) || /^\d{7,}_/.test(name)) return 'anime';
-  return 'other';
-}
-
 function encodePathPart(s) {
-  return s.split('').map(c => {
-    if (/[A-Za-z0-9\-._~!$&'()*+,;=:@]/.test(c)) return c;
-    return encodeURIComponent(c);
-  }).join('');
+  return s.split('').map(c => /[A-Za-z0-9\-._~!$&'()*+,;=:@]/.test(c) ? c : encodeURIComponent(c)).join('');
+}
+const imgUrl = f => 'images/' + encodePathPart(f);
+const thumbUrl = f => 'images/thumbs/' + encodePathPart(f.replace(/\.[^.]+$/, '.webp'));
+const fmtSize = kb => kb >= 1024 ? (kb / 1024).toFixed(1) + ' MB' : kb + ' KB';
+const resTag = w => {
+  if (w.w / w.h >= 2.0) return 'UW';
+  if (w.w >= 7680) return '8K';
+  if (w.w >= 5760) return '6K';
+  if (w.w >= 5000) return '5K';
+  if (w.w >= 3840) return '4K';
+  if (w.w >= 2560) return '2K';
+  return 'HD';
+};
+const cleanName = f => f.replace(/\.[^.]+$/, '').replace(/^wallhaven-/, 'wh-');
+
+// Live clock for Shell HUD overlays
+function updateClocks() {
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2, '0');
+  const mm = String(now.getMinutes()).padStart(2, '0');
+  const t = hh + ':' + mm;
+  document.getElementById('reel-clock').textContent = t;
+  document.getElementById('reel-clock-big').textContent = t;
+  document.getElementById('lb-clock').textContent = t;
+  document.getElementById('lb-clock-big').textContent = t;
+}
+updateClocks();
+setInterval(updateClocks, 15000);
+
+// Toast
+let toastTimer;
+const toastEl = document.getElementById('toast');
+const toastMsg = document.getElementById('toast-msg');
+function showToast(msg, color) {
+  toastMsg.textContent = msg;
+  toastEl.querySelector('i').style.background = color || 'var(--accent)';
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
 }
 
-function encodeImagePath(name) {
-  return 'images/' + encodePathPart(name);
+function copyText(text, label, color) {
+  navigator.clipboard?.writeText(text).then(() => showToast(label || ('Copied ' + text), color));
 }
 
-function encodeThumbPath(name) {
-  const thumbName = name.replace(/\.[^.]+$/, '.webp');
-  return 'images/thumbs/' + encodePathPart(thumbName);
-}
-
-const gallery = document.getElementById('gallery');
-const countEl = document.getElementById('count');
-let currentFilter = 'all';
-
-function renderGallery() {
-  gallery.innerHTML = '';
-  const visible = images.filter(img => currentFilter === 'all' || getCategory(img) === currentFilter);
-  countEl.textContent = visible.length + ' images';
-
-  visible.forEach((name, i) => {
-    const path = encodeImagePath(name);
-    const thumb = encodeThumbPath(name);
-    const index = String(i + 1).padStart(3, '0');
-    const item = document.createElement('div');
-    item.className = 'item';
-    item.dataset.category = getCategory(name);
-
-    item.innerHTML = `
-      <img src="${thumb}" alt="${name}" loading="lazy" decoding="async">
-      <a class="dl-btn" href="${path}" download="${name}" title="download original">↓</a>
-    `;
-
-    item.querySelector('img').addEventListener('click', () => openLightbox(path, name, index));
-    item.querySelector('.dl-btn').addEventListener('click', e => e.stopPropagation());
-    gallery.appendChild(item);
-  });
-}
-
-document.querySelectorAll('.filter-btn').forEach(btn => {
+// Copy buttons (hero command)
+document.querySelectorAll('[data-copy]').forEach(btn => {
   btn.addEventListener('click', () => {
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    currentFilter = btn.dataset.filter;
-    renderGallery();
+    const val = btn.dataset.copy;
+    navigator.clipboard?.writeText(val).then(() => {
+      const span = btn.querySelector('span');
+      btn.classList.add('done');
+      if (span) span.textContent = 'Copied';
+      showToast('Clone command copied');
+      setTimeout(() => { btn.classList.remove('done'); if (span) span.textContent = 'Copy'; }, 1600);
+    });
   });
 });
 
-const lightbox = document.getElementById('lightbox');
-const lbImg = document.getElementById('lb-img');
-const lbIndex = document.getElementById('lb-index');
-const lbName = document.getElementById('lb-name');
-const lbDl = document.getElementById('lb-dl');
+// Hero Reel
+const featured = FEATURED_NAMES.map(name => WALLS.find(w => w.f === name)).filter(Boolean);
+const reelEl = document.getElementById('hero-reel');
+const reelStage = document.getElementById('reel-stage');
+const reelBars = document.getElementById('reel-bars');
+const reelHud = document.getElementById('reel-hud');
+const reelHudBtn = document.getElementById('reel-hud-btn');
+const reelSwatches = document.getElementById('reel-swatches');
+const reelName = document.getElementById('reel-name');
+const reelHudCap = document.getElementById('reel-hud-cap');
 
-function openLightbox(path, name, index) {
-  lbImg.src = path;
-  lbIndex.textContent = 'No.' + index;
-  lbName.textContent = name;
-  lbDl.href = path;
-  lbDl.download = name;
-  lightbox.classList.add('open');
-  document.body.style.overflow = 'hidden';
+let reelIdx = 0;
+let reelTimer = null;
+const reelImgs = [];
+const reelBarBtns = [];
+
+featured.forEach((w, i) => {
+  const im = document.createElement('img');
+  im.src = thumbUrl(w.f);
+  im.alt = w.f;
+  im.loading = i === 0 ? 'eager' : 'lazy';
+  reelStage.insertBefore(im, reelHud);
+  reelImgs.push(im);
+
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.setAttribute('aria-label', 'Show featured wallpaper ' + (i + 1));
+  b.addEventListener('click', () => { setReel(i); resetReelTimer(); });
+  reelBars.appendChild(b);
+  reelBarBtns.push(b);
+});
+
+function applyHudPalette(hudEl, capEl, w) {
+  hudEl.style.setProperty('--hud-acc', w.a);
+  hudEl.classList.toggle('hud-light', w.t === 'l');
+  capEl.textContent = (w.t === 'l' ? 'Light · ' : 'Dark · ') + w.a.toUpperCase();
 }
 
-document.getElementById('lb-close').addEventListener('click', closeLightbox);
-lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+function setReel(idx) {
+  reelIdx = (idx + featured.length) % featured.length;
+  const w = featured[reelIdx];
+  reelImgs.forEach((im, i) => im.classList.toggle('on', i === reelIdx));
+  reelBarBtns.forEach((b, i) => {
+    b.classList.remove('on');
+    if (i === reelIdx) { void b.offsetWidth; b.classList.add('on'); }
+  });
+  applyHudPalette(reelHud, reelHudCap, w);
+  reelName.textContent = cleanName(w.f) + ' · ' + w.w + '×' + w.h;
+  reelSwatches.innerHTML = '';
+  w.p.forEach(hex => {
+    const s = document.createElement('button');
+    s.type = 'button';
+    s.className = 'sw';
+    s.style.background = hex;
+    s.title = 'Copy ' + hex.toUpperCase();
+    s.addEventListener('click', e => { e.stopPropagation(); copyText(hex.toUpperCase(), 'Copied ' + hex.toUpperCase(), hex); });
+    reelSwatches.appendChild(s);
+  });
+}
+
+function resetReelTimer() {
+  clearInterval(reelTimer);
+  reelTimer = setInterval(() => {
+    if (!reelEl.classList.contains('paused') && !lbEl.classList.contains('open')) {
+      setReel(reelIdx + 1);
+    }
+  }, 5500);
+}
+
+reelEl.addEventListener('mouseenter', () => reelEl.classList.add('paused'));
+reelEl.addEventListener('mouseleave', () => reelEl.classList.remove('paused'));
+reelStage.addEventListener('click', () => openByFile(featured[reelIdx].f));
+reelName.addEventListener('click', () => openByFile(featured[reelIdx].f));
+reelHudBtn.addEventListener('click', () => {
+  const on = reelHudBtn.getAttribute('aria-pressed') !== 'true';
+  reelHudBtn.setAttribute('aria-pressed', String(on));
+  reelHud.classList.toggle('off', !on);
+});
+
+setReel(0);
+resetReelTimer();
+
+// Gallery state
+const state = { filter: 'all', hue: '', query: '', sort: 'newest', view: 'grid' };
+let visibleList = WALLS.slice();
+let shuffledOrder = null;
+
+const gridEl = document.getElementById('grid');
+const countEl = document.getElementById('count');
+const searchEl = document.getElementById('search');
+
+function matches(w) {
+  if (state.filter === 'new' && !w.n) return false;
+  if (state.filter === 'dark' && w.t !== 'd') return false;
+  if (state.filter === 'light' && w.t !== 'l') return false;
+  if (state.filter === '4k' && w.w < 3840) return false;
+  if (state.filter === 'uw' && (w.w / w.h) < 2.0) return false;
+  if (state.hue && w.c !== state.hue) return false;
+  if (state.query) {
+    const q = state.query.toLowerCase();
+    const hay = (w.f + ' ' + w.w + 'x' + w.h + ' ' + resTag(w) + ' ' + w.c + ' ' + (w.t === 'l' ? 'light' : 'dark')).toLowerCase();
+    if (!hay.includes(q)) return false;
+  }
+  return true;
+}
+
+function renderGrid() {
+  let list = WALLS.filter(matches);
+  if (state.sort === 'res') {
+    list.sort((a, b) => (b.w * b.h) - (a.w * a.h));
+  } else if (state.sort === 'shuffle') {
+    if (!shuffledOrder) {
+      shuffledOrder = new Map(WALLS.map(w => [w.f, Math.random()]));
+    }
+    list.sort((a, b) => shuffledOrder.get(a.f) - shuffledOrder.get(b.f));
+  }
+  visibleList = list;
+  countEl.textContent = list.length + ' / ' + WALLS.length;
+
+  gridEl.className = 'items' + (state.view === 'dense' ? ' dense' : state.view === 'masonry' ? ' masonry' : '');
+  gridEl.innerHTML = '';
+
+  if (list.length === 0) {
+    gridEl.className = '';
+    const empty = document.createElement('div');
+    empty.className = 'empty-state';
+    empty.innerHTML = '<span class="lbl">No matches</span><p>No wallpapers match that filter combination.</p><button type="button" id="reset-filters">Reset filters</button>';
+    gridEl.appendChild(empty);
+    document.getElementById('reset-filters').addEventListener('click', resetFilters);
+    return;
+  }
+
+  const frag = document.createDocumentFragment();
+  list.forEach((w, idx) => {
+    const card = document.createElement('article');
+    card.className = 'card';
+
+    const pic = document.createElement('div');
+    pic.className = 'pic';
+    pic.style.background = w.p[0];
+
+    const img = document.createElement('img');
+    img.src = thumbUrl(w.f);
+    img.alt = w.f;
+    img.loading = idx < 9 ? 'eager' : 'lazy';
+    img.decoding = 'async';
+
+    const badges = document.createElement('div');
+    badges.className = 'pic-badges';
+    const rb = document.createElement('span');
+    rb.className = 'b-pill b-res';
+    rb.textContent = resTag(w);
+    badges.appendChild(rb);
+
+    const dl = document.createElement('a');
+    dl.className = 'quick-dl';
+    dl.href = imgUrl(w.f);
+    dl.download = w.f;
+    dl.title = 'Download original (' + fmtSize(w.kb) + ')';
+    dl.setAttribute('aria-label', 'Download ' + w.f);
+    dl.innerHTML = '<svg class="ic" viewBox="0 0 16 16"><path d="M8 2.5v8M4.8 7.6 8 10.8l3.2-3.2M3 13h10"/></svg>';
+    dl.addEventListener('click', e => e.stopPropagation());
+
+    pic.append(img, badges, dl);
+    pic.addEventListener('click', () => openLightbox(idx));
+
+    const meta = document.createElement('div');
+    meta.className = 'card-meta';
+
+    const top = document.createElement('div');
+    top.className = 'card-top';
+    const nameEl = document.createElement('span');
+    nameEl.className = 'card-name';
+    nameEl.textContent = cleanName(w.f);
+    nameEl.title = w.f;
+    const idxEl = document.createElement('span');
+    idxEl.className = 'card-idx';
+    idxEl.innerHTML = (w.n ? '<span class="card-new">New</span>' : '') + '#' + String(idx + 1).padStart(3, '0');
+    top.append(nameEl, idxEl);
+
+    const bot = document.createElement('div');
+    bot.className = 'card-bot';
+    const dim = document.createElement('span');
+    dim.className = 'card-dim';
+    dim.textContent = w.w + '×' + w.h + ' · ' + fmtSize(w.kb);
+
+    const sws = document.createElement('div');
+    sws.className = 'card-swatches';
+    w.p.forEach(hex => {
+      const s = document.createElement('button');
+      s.type = 'button';
+      s.className = 'sw';
+      s.style.background = hex;
+      s.title = 'Copy ' + hex.toUpperCase();
+      s.setAttribute('aria-label', 'Copy colour ' + hex.toUpperCase());
+      s.addEventListener('click', e => {
+        e.stopPropagation();
+        copyText(hex.toUpperCase(), 'Copied ' + hex.toUpperCase(), hex);
+      });
+      sws.appendChild(s);
+    });
+    bot.append(dim, sws);
+    meta.append(top, bot);
+
+    card.append(pic, meta);
+    frag.appendChild(card);
+  });
+  gridEl.appendChild(frag);
+}
+
+function resetFilters() {
+  state.filter = 'all'; state.hue = ''; state.query = '';
+  searchEl.value = '';
+  document.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === 'all')));
+  document.querySelectorAll('[data-hue]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.hue === '')));
+  renderGrid();
+}
+
+// Wire controls
+document.querySelectorAll('[data-filter]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.filter = btn.dataset.filter;
+    document.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    renderGrid();
+  });
+});
+
+document.querySelectorAll('[data-hue]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.hue = btn.dataset.hue;
+    document.querySelectorAll('[data-hue]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    renderGrid();
+  });
+});
+
+document.querySelectorAll('[data-sort]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.sort = btn.dataset.sort;
+    if (state.sort === 'shuffle') shuffledOrder = new Map(WALLS.map(w => [w.f, Math.random()]));
+    document.querySelectorAll('[data-sort]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    renderGrid();
+  });
+});
+
+document.querySelectorAll('[data-view]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.view = btn.dataset.view;
+    document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    renderGrid();
+  });
+});
+
+searchEl.addEventListener('input', () => {
+  state.query = searchEl.value.trim();
+  renderGrid();
+});
+
+// Lightbox
+const lbEl = document.getElementById('lb');
+const lbStage = document.getElementById('lb-stage');
+const lbImg = document.getElementById('lb-img');
+const lbIdx = document.getElementById('lb-idx');
+const lbTitle = document.getElementById('lb-title');
+const lbStatus = document.getElementById('lb-status');
+const lbDl = document.getElementById('lb-dl');
+const lbSpecs = document.getElementById('lb-specs');
+const lbPal = document.getElementById('lb-pal');
+const lbHud = document.getElementById('lb-hud');
+const lbHudBtn = document.getElementById('lb-hud-btn');
+const lbHudCap = document.getElementById('lb-hud-cap');
+const lbZoomBtn = document.getElementById('lb-zoom-btn');
+
+let lbIndex = 0;
+let lbLoadToken = 0;
+
+function openLightbox(idx) {
+  if (!visibleList.length) return;
+  lbIndex = (idx + visibleList.length) % visibleList.length;
+  const w = visibleList[lbIndex];
+
+  lbStage.classList.remove('zoomed');
+  lbZoomBtn.setAttribute('aria-pressed', 'false');
+
+  lbIdx.textContent = String(lbIndex + 1).padStart(3, '0') + ' / ' + String(visibleList.length).padStart(3, '0');
+  lbTitle.textContent = w.f;
+  lbStatus.textContent = 'loading original…';
+  lbDl.href = imgUrl(w.f);
+  lbDl.download = w.f;
+
+  // Instant crisp thumb while full resolution streams in
+  const tok = ++lbLoadToken;
+  lbImg.src = thumbUrl(w.f);
+  lbImg.alt = w.f;
+  const hi = new Image();
+  hi.onload = () => {
+    if (tok !== lbLoadToken) return;
+    lbImg.src = hi.src;
+    lbStatus.textContent = 'original';
+  };
+  hi.onerror = () => {
+    if (tok !== lbLoadToken) return;
+    lbStatus.textContent = 'preview';
+  };
+  hi.src = imgUrl(w.f);
+
+  applyHudPalette(lbHud, lbHudCap, w);
+
+  lbSpecs.innerHTML =
+    '<span>' + w.w + '×' + w.h + '</span><span class="sep">·</span>' +
+    '<span>' + fmtSize(w.kb) + '</span><span class="sep">·</span>' +
+    '<span>' + (w.t === 'l' ? 'Light tone' : 'Dark tone') + '</span><span class="sep">·</span>' +
+    '<span>' + w.c + '</span>';
+
+  lbPal.innerHTML = '';
+  w.p.forEach(hex => {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'pal-chip';
+    chip.innerHTML = '<i style="background:' + hex + '"></i>' + hex.toUpperCase();
+    chip.addEventListener('click', () => copyText(hex.toUpperCase(), 'Copied ' + hex.toUpperCase(), hex));
+    lbPal.appendChild(chip);
+  });
+
+  lbEl.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  history.replaceState(null, '', '#' + encodeURIComponent(w.f));
+}
+
+function openByFile(filename) {
+  let idx = visibleList.findIndex(w => w.f === filename);
+  if (idx === -1) {
+    resetFilters();
+    idx = visibleList.findIndex(w => w.f === filename);
+  }
+  if (idx !== -1) openLightbox(idx);
+}
 
 function closeLightbox() {
-  lightbox.classList.remove('open');
+  lbEl.classList.remove('open');
   document.body.style.overflow = '';
-  lbImg.src = '';
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
 }
 
-renderGallery();
+function openRandom() {
+  const pool = visibleList.length ? visibleList : WALLS;
+  const pick = Math.floor(Math.random() * pool.length);
+  if (visibleList.length) openLightbox(pick);
+  else openByFile(WALLS[pick].f);
+}
+
+document.getElementById('btn-random').addEventListener('click', openRandom);
+document.getElementById('hero-surprise').addEventListener('click', openRandom);
+document.getElementById('lb-close').addEventListener('click', closeLightbox);
+document.getElementById('lb-prev').addEventListener('click', () => openLightbox(lbIndex - 1));
+document.getElementById('lb-next').addEventListener('click', () => openLightbox(lbIndex + 1));
+
+lbHudBtn.addEventListener('click', () => {
+  const on = lbHudBtn.getAttribute('aria-pressed') !== 'true';
+  lbHudBtn.setAttribute('aria-pressed', String(on));
+  lbHud.classList.toggle('off', !on);
+});
+
+function toggleZoom() {
+  const z = lbStage.classList.toggle('zoomed');
+  lbZoomBtn.setAttribute('aria-pressed', String(z));
+}
+lbZoomBtn.addEventListener('click', toggleZoom);
+lbImg.addEventListener('click', toggleZoom);
+
+document.getElementById('lb-link-btn').addEventListener('click', () => {
+  copyText(location.href, 'Direct link copied');
+});
+
+lbStage.addEventListener('click', e => {
+  if (e.target === lbStage) closeLightbox();
+});
+
+// Keyboard shortcuts
+document.addEventListener('keydown', e => {
+  const inInput = document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA');
+  if (e.key === '/' && !inInput && !lbEl.classList.contains('open')) {
+    e.preventDefault();
+    searchEl.focus();
+    return;
+  }
+  if (inInput) {
+    if (e.key === 'Escape') searchEl.blur();
+    return;
+  }
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (lbEl.classList.contains('open')) {
+    if (e.key === 'Escape') closeLightbox();
+    else if (e.key === 'ArrowRight') openLightbox(lbIndex + 1);
+    else if (e.key === 'ArrowLeft') openLightbox(lbIndex - 1);
+    else if (e.key.toLowerCase() === 'p') lbHudBtn.click();
+    else if (e.key.toLowerCase() === 'z') toggleZoom();
+    else if (e.key.toLowerCase() === 'r') openRandom();
+    else if (e.key.toLowerCase() === 'd') lbDl.click();
+  } else if (e.key.toLowerCase() === 'r') {
+    openRandom();
+  }
+});
+
+// Touch swipe in lightbox
+let touchX = null;
+lbStage.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+lbStage.addEventListener('touchend', e => {
+  if (touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  touchX = null;
+  if (Math.abs(dx) > 48) openLightbox(lbIndex + (dx < 0 ? 1 : -1));
+});
+
+renderGrid();
+
+// Deep link support (#filename)
+if (location.hash.length > 1) {
+  try {
+    const target = decodeURIComponent(location.hash.slice(1));
+    if (WALLS.some(w => w.f === target)) openByFile(target);
+  } catch {}
+}
 </script>
 </body>
 </html>
