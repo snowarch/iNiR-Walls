@@ -173,7 +173,11 @@
     .hud-widget .cap { margin-top: 3px; font: 500 9px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--hud-acc); }
 
     .reel-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .reel-left { display: flex; align-items: center; gap: 12px; }
+    .reel-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .reel-toggle { display: grid; place-items: center; width: 28px; height: 28px; flex: none; color: var(--fg-2); }
+    .reel-toggle:hover, .reel-toggle:focus-visible { color: var(--accent); }
+    .reel-toggle::before { content: ''; width: 9px; height: 12px; box-sizing: border-box; border-inline: 3px solid; }
+    .reel-toggle.stopped::before { border: 6px solid transparent; border-left: 10px solid; width: 0; margin-left: 7px; }
     .reel-bars { display: flex; gap: 5px; }
     .reel-bars button { position: relative; width: 26px; height: 16px; }
     .reel-bars button::before { content: ''; position: absolute; inset: 7px 0; background: #2e2e30; }
@@ -554,6 +558,7 @@
         </div>
         <div class="reel-foot">
           <div class="reel-left">
+            <button class="reel-toggle" type="button" aria-label="Pause slideshow" title="Pause slideshow"></button>
             <div class="reel-bars" id="reel-bars" aria-label="Featured wallpapers"></div>
             <button type="button" class="hud-toggle" id="reel-hud-btn" aria-pressed="true">Shell HUD</button>
           </div>
@@ -747,7 +752,10 @@ const resTag = w => {
 const cleanName = f => f.replace(/\.[^.]+$/, '').replace(/^wallhaven-/, 'wh-');
 
 // Live clock for Shell HUD overlays
+let clockTimer;
 function updateClocks() {
+  clearTimeout(clockTimer);
+  if (document.hidden) return;
   const now = new Date();
   const hh = String(now.getHours()).padStart(2, '0');
   const mm = String(now.getMinutes()).padStart(2, '0');
@@ -756,9 +764,10 @@ function updateClocks() {
   document.getElementById('reel-clock-big').textContent = t;
   document.getElementById('lb-clock').textContent = t;
   document.getElementById('lb-clock-big').textContent = t;
+  clockTimer = setTimeout(updateClocks, 60000 - Date.now() % 60000);
 }
 updateClocks();
-setInterval(updateClocks, 15000);
+document.addEventListener('visibilitychange', updateClocks);
 
 // Toast
 let toastTimer;
@@ -803,6 +812,10 @@ const reelHudCap = document.getElementById('reel-hud-cap');
 
 let reelIdx = 0;
 let reelTimer = null;
+const lbEl = document.getElementById('lb');
+const toggle = reelEl.querySelector('.reel-toggle');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let stopped = reducedMotion.matches, inView = false, hovered = false;
 const reelImgs = [];
 const reelBarBtns = [];
 
@@ -831,10 +844,13 @@ function applyHudPalette(hudEl, capEl, w) {
 function setReel(idx) {
   reelIdx = (idx + featured.length) % featured.length;
   const w = featured[reelIdx];
-  reelImgs.forEach((im, i) => im.classList.toggle('on', i === reelIdx));
+  reelImgs.forEach((im, i) => {
+    im.classList.toggle('on', i === reelIdx);
+    im.setAttribute('aria-hidden', String(i !== reelIdx));
+  });
   reelBarBtns.forEach((b, i) => {
-    b.classList.remove('on');
-    if (i === reelIdx) { void b.offsetWidth; b.classList.add('on'); }
+    b.setAttribute('aria-current', String(i === reelIdx));
+    b.classList.toggle('on', i === reelIdx);
   });
   applyHudPalette(reelHud, reelHudCap, w);
   reelName.textContent = cleanName(w.f) + ' · ' + w.w + '×' + w.h;
@@ -851,16 +867,32 @@ function setReel(idx) {
 }
 
 function resetReelTimer() {
-  clearInterval(reelTimer);
-  reelTimer = setInterval(() => {
-    if (!reelEl.classList.contains('paused') && !lbEl.classList.contains('open')) {
-      setReel(reelIdx + 1);
-    }
-  }, 5500);
+  clearTimeout(reelTimer);
+  const held = stopped || hovered || !inView || document.hidden || lbEl.classList.contains('open');
+  reelEl.classList.toggle('paused', held);
+  toggle.classList.toggle('stopped', stopped);
+  toggle.title = stopped ? 'Play slideshow' : 'Pause slideshow';
+  toggle.setAttribute('aria-label', toggle.title);
+  if (held) return;
+  const bar = reelBarBtns[reelIdx];
+  bar.classList.remove('on');
+  void bar.offsetWidth;
+  bar.classList.add('on');
+  reelTimer = setTimeout(() => { setReel(reelIdx + 1); resetReelTimer(); }, 5500);
 }
 
-reelEl.addEventListener('mouseenter', () => reelEl.classList.add('paused'));
-reelEl.addEventListener('mouseleave', () => reelEl.classList.remove('paused'));
+toggle.addEventListener('click', () => { stopped = !stopped; resetReelTimer(); });
+reelEl.addEventListener('focusin', e => {
+  if (e.target.matches(':focus-visible')) { stopped = true; resetReelTimer(); }
+});
+reelEl.addEventListener('mouseenter', () => { hovered = true; resetReelTimer(); });
+reelEl.addEventListener('mouseleave', () => { hovered = false; resetReelTimer(); });
+document.addEventListener('visibilitychange', resetReelTimer);
+reducedMotion.addEventListener('change', e => { if (e.matches) { stopped = true; resetReelTimer(); } });
+new IntersectionObserver(([entry]) => {
+  inView = entry.isIntersecting;
+  resetReelTimer();
+}).observe(reelEl);
 reelStage.addEventListener('click', () => openByFile(featured[reelIdx].f));
 reelName.addEventListener('click', () => openByFile(featured[reelIdx].f));
 reelHudBtn.addEventListener('click', () => {
@@ -1094,7 +1126,6 @@ searchEl.addEventListener('input', () => {
 });
 
 // Lightbox
-const lbEl = document.getElementById('lb');
 const lbStage = document.getElementById('lb-stage');
 const lbImg = document.getElementById('lb-img');
 const lbIdx = document.getElementById('lb-idx');
@@ -1160,6 +1191,7 @@ function openLightbox(idx) {
   });
 
   lbEl.classList.add('open');
+  resetReelTimer();
   document.body.style.overflow = 'hidden';
   history.replaceState(null, '', '#' + encodeURIComponent(w.f));
 }
@@ -1175,6 +1207,7 @@ function openByFile(filename) {
 
 function closeLightbox() {
   lbEl.classList.remove('open');
+  resetReelTimer();
   document.body.style.overflow = '';
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
 }
