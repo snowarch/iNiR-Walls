@@ -10,6 +10,16 @@ This repo exists so people stop asking for wallpaper links.
 
 | | | |
 |:---:|:---:|:---:|
+| ![wallhaven-9o2mwd.png](images/wallhaven-9o2mwd.png) | ![wallhaven-gwdqw7.jpg](images/wallhaven-gwdqw7.jpg) | ![wallhaven-jelye5.jpg](images/wallhaven-jelye5.jpg) |
+| ![wallhaven-vpz2kp.jpg](images/wallhaven-vpz2kp.jpg) | ![wallhaven-w5mzmx.jpg](images/wallhaven-w5mzmx.jpg) | ![wallhaven-8g9k62.jpg](images/wallhaven-8g9k62.jpg) |
+| ![wallhaven-rqgrz7.jpg](images/wallhaven-rqgrz7.jpg) | ![wallhaven-ly2l2p.jpg](images/wallhaven-ly2l2p.jpg) | ![wallhaven-xe7l1d.jpg](images/wallhaven-xe7l1d.jpg) |
+| ![wallhaven-e82xxr.jpg](images/wallhaven-e82xxr.jpg) | ![wallhaven-jev2vp.jpg](images/wallhaven-jev2vp.jpg) | ![wallhaven-vpzv5l.jpg](images/wallhaven-vpzv5l.jpg) |
+| ![wallhaven-6l5eel.jpg](images/wallhaven-6l5eel.jpg) | ![wallhaven-qrl7lr.jpg](images/wallhaven-qrl7lr.jpg) | ![wallhaven-9o98ld.jpg](images/wallhaven-9o98ld.jpg) |
+| ![wallhaven-e83wdk.jpg](images/wallhaven-e83wdk.jpg) | ![wallhaven-7jwp69.jpg](images/wallhaven-7jwp69.jpg) | ![wallhaven-8gpd82.jpg](images/wallhaven-8gpd82.jpg) |
+| ![wallhaven-gw2r2e.jpg](images/wallhaven-gw2r2e.jpg) | ![wallhaven-3q3j6y.jpg](images/wallhaven-3q3j6y.jpg) | ![wallhaven-9ogmjw.jpg](images/wallhaven-9ogmjw.jpg) |
+| ![wallhaven-6lmkvq.png](images/wallhaven-6lmkvq.png) | ![wallhaven-qr3o8q.png](images/wallhaven-qr3o8q.png) | ![wallhaven-1q137g.jpg](images/wallhaven-1q137g.jpg) |
+| ![wallhaven-d8dxzm.jpg](images/wallhaven-d8dxzm.jpg) | ![wallhaven-rqy6zm.png](images/wallhaven-rqy6zm.png) | ![wallhaven-w5x65p.jpg](images/wallhaven-w5x65p.jpg) |
+| ![wallhaven-8gjd9y.jpg](images/wallhaven-8gjd9y.jpg) | ![wallhaven-21oqrg.jpg](images/wallhaven-21oqrg.jpg) | ![wallhaven-e89yow.jpg](images/wallhaven-e89yow.jpg) |
 | ![wallhaven-qrpdz7.jpg](images/wallhaven-qrpdz7.jpg) | ![wallhaven-d8v5jm.jpg](images/wallhaven-d8v5jm.jpg) | ![wallhaven-3qgq53.png](images/wallhaven-3qgq53.png) |
 | ![wallhaven-jed6jm.jpg](images/wallhaven-jed6jm.jpg) | ![wallhaven-xezl3v.jpg](images/wallhaven-xezl3v.jpg) | ![wallhaven-e8r79k.jpg](images/wallhaven-e8r79k.jpg) |
 | ![wallhaven-3q7x93.jpg](images/wallhaven-3q7x93.jpg) | ![wallhaven-7jxlwe.jpg](images/wallhaven-7jxlwe.jpg) | ![wallhaven-yq9wmd.jpg](images/wallhaven-yq9wmd.jpg) |
@@ -81,6 +91,8 @@ This repo exists so people stop asking for wallpaper links.
 ## Credits
 
 Most wallpapers come from [Wallhaven](https://wallhaven.cc/). Some are from Twitter/X, Pixiv, or other sources. I don't claim ownership of any of these images.
+
+The December 2026 set, by name: [Archcookie (Unsplash)](https://unsplash.com/photos/a-city-at-night-with-a-lot-of-tall-buildings-KP1RqTg40Xg), [Vicky Bawangun](https://vickyb18.artstation.com/projects/J5geA), [owenxc](http://pixiv.net/en/artworks/127227017), [faPka](https://www.pixiv.net/en/users/58513158), [Justin Wirtalla](https://www.instagram.com/jwirtalla/), [pixiv 55362303](https://www.pixiv.net/en/users/55362303), [mac7AaETQX0 (Unsplash)](https://unsplash.com/fr/photos/une-lumiere-doree-illumine-les-montagnes-enneigees-et-escarpees-au-coucher-du-soleil-mac7AaETQX0), [Ethemos](https://www.deviantart.com/ethemos), [Dominic van Velsen](https://www.deviantart.com/dominique-van-velsen), [Aeuna](https://www.pixiv.net/en/users/57774832), [Shuu Illust](https://x.com/shuu_Illust), [zirano](https://www.flickr.com/photos/zirano/54925746029/), [purrplecatmusic](https://www.deviantart.com/purrplecatmusic), [Kim Jaehyun](https://www.artstation.com/oha_jhk), [Moments by lck](https://www.flickr.com/photos/momentsbylck/55225723684/), [Philipp A. Urlich](https://www.artstation.com/somartist), [Gavryl Tampil](https://x.com/ItsEndyy), [ninuruwo](https://x.com/ninuruwo). The rest link to their page: `wallhaven-ID` is `https://wallhaven.cc/w/ID`.
 
 ## Related
 
